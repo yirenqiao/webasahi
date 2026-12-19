@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>台風の進路は、一本じゃない。 ｜ SCOPE — QIAO YIREN</title>
+    <meta name="author" content="QIAO YIREN" />
+    <meta name="description" content="同じ海の上から出発した50本の線。予報の先にある、複数の未来をたどる。" />
+    <link rel="icon" href="assets/iris.svg" />
+    <link rel="stylesheet" href="assets/style.css" />
+    <script defer src="assets/art.js"></script>
+    <script defer src="assets/land.js"></script>
+    <script defer src="assets/storm.js"></script>
+    <script defer src="assets/scope.js"></script>
+  </head>
+  <body id="top" class="storm">
+    <a class="skip" href="#read">本文へ</a>
+    <header>
+      <a class="logo" href="index.html" aria-label="SCOPE トップ"
+        ><svg viewBox="0 0 42 42" width="36" height="36" aria-hidden="true">
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(0.0 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(22.5 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(45.0 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(67.5 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(90.0 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(112.5 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(135.0 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(157.5 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          /></svg
+        >SCOPE</a
+      ><span class="folio">科学とAIの最前線　／　インタラクティブ特集</span>
+      <div>
+        <a href="#source">出典</a><a class="menu" href="#list">目次<i></i></a>
+      </div>
+      <div class="progress"></div>
+    </header>
+    <main>
+      <section class="opening">
+        <div class="cover">
+          <div class="backdrop"><img src="assets/storm.webp" alt="" fetchpriority="high" /></div>
+          <canvas class="fx" aria-hidden="true"></canvas>
+          <div class="covercopy">
+            <div class="kicker"><span>03</span><i></i>AI WEATHER</div>
+            <h1>台風の進路は、<br />一本じゃない。</h1>
+            <p>同じ海の上から出発した50本の線。<br />予報の先にある、複数の未来をたどる。</p>
+            <a class="entry" href="#read"
+              ><span
+                ><svg
+                  aria-hidden="true"
+                  width="28"
+                  height="18"
+                  viewBox="0 0 30 18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                >
+                  <path d="M0 9h28M20 1l8 8-8 8" /></svg></span
+              >進路を追う</a
+            >
+          </div>
+          <span class="caption">イメージ</span>
+          <div class="reveal">
+            <b>50+</b>
+            <p>GenCast が一度の予報で示すシナリオ数（2024年発表）</p>
+          </div>
+          <div class="scroll">SCROLL <i></i></div>
+        </div>
+      </section>
+      <section id="read" tabindex="-1">
+        <div class="intro">
+          <div class="topic"><i></i>台風の進路　/　体験</div>
+          <h2><span>どの街に、</span><span>どれだけ近づく？</span></h2>
+          <p>
+            時刻を進めると、経路が枝分かれする。３時間ごとの位置が一度でも街の中心から200
+            km以内に入った経路を数える。
+          </p>
+        </div>
+        <div class="lab" hidden>
+          <div class="viewport">
+            <canvas id="viz" role="img" aria-label="架空の50経路と街の位置"></canvas>
+            <div id="readout"></div>
+          </div>
+          <div class="panel">
+            <div class="bar"><span>進路の比較</span><button id="reset">↺　リセット</button></div>
+            <div role="group" aria-label="街" class="choice">
+              <button aria-pressed="true">東京</button><button aria-pressed="false">大阪</button
+              ><button aria-pressed="false">鹿児島</button>
+            </div>
+            <label for="hours">経過時間<span aria-hidden="true" id="hoursTxt"></span></label
+            ><input type="range" id="hours" min="0" max="120" step="3" value="90" /><button
+              class="primary"
+              id="forecast"
+            >
+              ▶　０時間から再生</button
+            ><label class="check"><input type="checkbox" id="mean" />同時刻の平均位置を線で結ぶ</label>
+            <p id="response" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="offline">
+          <b>50+　GenCast が一度の予報で示すシナリオ数（2024年発表）</b>
+          <p>
+            時刻ごとの位置を平均すると、ばらつきが１本の線に隠れる。平均の線から離れた街にも、個々の経路が近づくことがある。
+          </p>
+        </div>
+        <p class="warning">説明用の架空の進路です。実際の気象情報や避難判断には使えません。</p>
+      </section>
+      <article>
+        <div class="text">
+          <div class="topic"><i></i>研究を読む</div>
+          <h2>線が広がる、という情報</h2>
+          <p>
+            同じ出発点から伸びる線が、次第に違う街へ向かう。初めの状態やその後の変化に含まれる不確かさを、複数のシナリオから考えるのがアンサンブル予報だ。
+          </p>
+          <p>
+            2024年に発表された AI 気象モデル GenCast は、１回の予報で50通り以上の将来を描く。2025年発表の
+            WeatherNext 2 では、最短１時間間隔の予報が可能になったと開発元は報告している。一方、後継の
+            WeatherNext 3
+            は衛星画像を直接取り込み、毎時、新しい予報を出す。１枚の予報の時間の刻みと、予報を更新する頻度は区別したい。
+          </p>
+          <p>
+            図では経度と緯度に異なる揺らぎを与え、50通りの曲線を作った。３時間ごとの位置を球面距離で判定し、１回でも円内に入れば１本と数える。線の割合はこの例の中の比率だ。実際の上陸確率や被害の大きさは表していない。
+          </p>
+          <section id="source">
+            <h3>出典・制作</h3>
+            <a
+              href="https://deepmind.google/blog/gencast-predicts-weather-and-the-risks-of-extreme-conditions-with-sota-accuracy/"
+              >Google DeepMind（2024）GenCast とアンサンブル予報 ↗</a
+            ><a href="https://deepmind.google/blog/weathernext-2-our-most-advanced-weather-forecasting-model/"
+              >Google DeepMind（2025）WeatherNext 2 ↗</a
+            ><a href="https://deepmind.google/science/weathernext/"
+              >Google DeepMind　WeatherNext 3 の衛星画像利用と更新頻度 ↗</a
+            ><a href="https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"
+              >海岸線データ　Natural Earth 1:50m Land（パブリックドメイン） ↗</a
+            >
+            <p>
+              企画方針・テーマ設定　QIAO
+              YIREN。資料の確認、執筆、図解、ビジュアル制作、実装と検証に生成AIを使用しました。
+            </p>
+          </section>
+        </div>
+      </article>
+      <a href="fly.html" class="next fly"
+        ><img src="assets/fly.webp" alt="" loading="lazy" />
+        <div>
+          <em>NEXT　/　04</em>
+          <h2>小さな脳の、巨大な地図。</h2>
+        </div>
+        <svg
+          aria-hidden="true"
+          width="28"
+          height="18"
+          viewBox="0 0 30 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        >
+          <path d="M0 9h28M20 1l8 8-8 8" /></svg
+      ></a>
+    </main>
+    <nav id="list" aria-label="全６編">
+      <a href="coda.html"
+        ><em>01</em>クジラの声<svg
+          aria-hidden="true"
+          width="28"
+          height="18"
+          viewBox="0 0 30 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        >
+          <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
+      ><a href="math.html"
+        ><em>02</em>AIと数学<svg
+          aria-hidden="true"
+          width="28"
+          height="18"
+          viewBox="0 0 30 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        >
+          <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
+      ><a href="storm.html" aria-current="page"
+        ><em>03</em>台風の進路<svg
+          aria-hidden="true"
+          width="28"
+          height="18"
+          viewBox="0 0 30 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        >
+          <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
+      ><a href="fly.html"
+        ><em>04</em>脳の配線図<svg
+          aria-hidden="true"
+          width="28"
+          height="18"
+          viewBox="0 0 30 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        >
+          <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
+      ><a href="splat.html"
+        ><em>05</em>立体の記憶<svg
+          aria-hidden="true"
+          width="28"
+          height="18"
+          viewBox="0 0 30 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        >
+          <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
+      ><a href="shadow.html"
+        ><em>06</em>ブラックホール<svg
+          aria-hidden="true"
+          width="28"
+          height="18"
+          viewBox="0 0 30 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        >
+          <path d="M0 9h28M20 1l8 8-8 8" /></svg
+      ></a>
+    </nav>
+    <footer>
+      <a class="logo" href="index.html" aria-label="SCOPE トップ"
+        ><svg viewBox="0 0 42 42" width="36" height="36" aria-hidden="true">
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(0.0 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(22.5 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(45.0 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(67.5 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(90.0 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(112.5 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(135.0 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(157.5 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          /></svg
+        >SCOPE</a
+      >
+      <p>
+        QIAO YIREN　｜　朝日新聞社 デジタル編成本部への応募用に自主制作した作品です。<br />同社の公式コンテンツではありません。写真風のビジュアルは生成AIによるイメージです。
+      </p>
+      <a class="top" href="#top" aria-label="ページの先頭へ">↑</a>
+    </footer>
+    <dialog aria-label="特集の目次">
+      <form method="dialog"><button>閉じる　×</button></form>
+      <a href="index.html">特集トップ</a>
+      <nav>
+        <a href="coda.html"
+          ><em>01</em>クジラの声<svg
+            aria-hidden="true"
+            width="28"
+            height="18"
+            viewBox="0 0 30 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
+        ><a href="math.html"
+          ><em>02</em>AIと数学<svg
+            aria-hidden="true"
+            width="28"
+            height="18"
+            viewBox="0 0 30 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
+        ><a href="storm.html" aria-current="page"
+          ><em>03</em>台風の進路<svg
+            aria-hidden="true"
+            width="28"
+            height="18"
+            viewBox="0 0 30 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
+        ><a href="fly.html"
+          ><em>04</em>脳の配線図<svg
+            aria-hidden="true"
+            width="28"
+            height="18"
+            viewBox="0 0 30 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
+        ><a href="splat.html"
+          ><em>05</em>立体の記憶<svg
+            aria-hidden="true"
+            width="28"
+            height="18"
+            viewBox="0 0 30 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
+        ><a href="shadow.html"
+          ><em>06</em>ブラックホール<svg
+            aria-hidden="true"
+            width="28"
+            height="18"
+            viewBox="0 0 30 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <path d="M0 9h28M20 1l8 8-8 8" /></svg
+        ></a>
+      </nav>
+    </dialog>
+  </body>
+</html>

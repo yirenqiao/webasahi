@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>クジラは、何を話す？ ｜ SCOPE — QIAO YIREN</title>
+    <meta name="author" content="QIAO YIREN" />
+    <meta name="description" content="マッコウクジラの短い音の列。その間隔を変えると、何が聞こえるだろう。" />
+    <link rel="icon" href="assets/iris.svg" />
+    <link rel="stylesheet" href="assets/style.css" />
+    <script defer src="assets/art.js"></script>
+    <script defer src="assets/coda.js"></script>
+    <script defer src="assets/scope.js"></script>
+  </head>
+  <body id="top" class="coda">
+    <a class="skip" href="#read">本文へ</a>
+    <header>
+      <a class="logo" href="index.html" aria-label="SCOPE トップ"
+        ><svg viewBox="0 0 42 42" width="36" height="36" aria-hidden="true">
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(0.0 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(22.5 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(45.0 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(67.5 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(90.0 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(112.5 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(135.0 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(157.5 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          /></svg
+        >SCOPE</a
+      ><span class="folio">科学とAIの最前線　／　インタラクティブ特集</span>
+      <div>
+        <a href="#source">出典</a><a class="menu" href="#list">目次<i></i></a>
+      </div>
+      <div class="progress"></div>
+    </header>
+    <main>
+      <section class="opening">
+        <div class="cover">
+          <div class="backdrop"><img src="assets/coda.webp" alt="" fetchpriority="high" /></div>
+          <canvas class="fx" aria-hidden="true"></canvas>
+          <div class="covercopy">
+            <div class="kicker"><span>01</span><i></i>BIOACOUSTICS</div>
+            <h1>クジラは、<br />何を話す？</h1>
+            <p>マッコウクジラの短い音の列。<br />その間隔を変えると、何が聞こえるだろう。</p>
+            <a class="entry" href="#read"
+              ><span
+                ><svg
+                  aria-hidden="true"
+                  width="28"
+                  height="18"
+                  viewBox="0 0 30 18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                >
+                  <path d="M0 9h28M20 1l8 8-8 8" /></svg></span
+              >音をつくる</a
+            >
+          </div>
+          <span class="caption">イメージ</span>
+          <div class="reveal">
+            <b>8,719</b>
+            <p>東カリブ海で記録された「コーダ」の数</p>
+          </div>
+          <div class="scroll">SCROLL <i></i></div>
+        </div>
+      </section>
+      <section id="read" tabindex="-1">
+        <div class="intro">
+          <div class="topic"><i></i>クジラの声　/　体験</div>
+          <h2><span>同じ５音でも、</span><span>間が違う。</span></h2>
+          <p>
+            基本の音を再生してから、間隔を変えて聴き比べよう。「自分で打つ」では５回のタップの間隔を、指定した長さに伸縮する。線の位置はクリック音が鳴る時刻を示す。
+          </p>
+        </div>
+        <div class="lab" hidden>
+          <div class="viewport">
+            <canvas id="viz" role="img" aria-label="各点をクリック音が鳴る時刻に配置"></canvas>
+            <div id="readout"></div>
+          </div>
+          <div class="panel">
+            <div class="bar"><span>クリック音の編集</span><button id="reset">↺　リセット</button></div>
+            <div role="group" aria-label="間隔" class="choice">
+              <button aria-pressed="true">等間隔</button><button aria-pressed="false">最後を長く</button
+              ><button aria-pressed="false">自分で打つ</button>
+            </div>
+            <button id="tap" hidden>５回タップ</button
+            ><label for="tempo">最初の５音の長さ<span aria-hidden="true" id="tempoTxt"></span></label
+            ><input type="range" id="tempo" min="60" max="160" step="5" value="100" /><label class="check"
+              ><input type="checkbox" id="extra" />最後に１音を足す</label
+            ><button class="primary" id="play">▶　再生する</button>
+            <p id="response" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="offline">
+          <b>8,719　東カリブ海で記録された「コーダ」の数</b>
+          <p>
+            ５音を等間隔で１秒間に並べると、間は四つで各0.25秒。最後の間だけを長くした例では0.2、0.2、0.2、0.4秒になる。長さは同じでも、リズムは変わる。
+          </p>
+        </div>
+        <p class="warning">合成音の実験。実際の録音ではありません。</p>
+      </section>
+      <article>
+        <div class="text">
+          <div class="topic"><i></i>研究を読む</div>
+          <h2>音の並びは、言葉なのか</h2>
+          <p>
+            水中に響く、カチッ、カチッという音。マッコウクジラが仲間とやり取りするときの短いクリック音の列を「コーダ」と呼ぶ。研究者たちは東カリブ海の一集団で、2005〜2018年に記録された8,719のコーダを調べた。
+          </p>
+          <p>
+            隣り合う音の間隔の比がリズム、列全体の長さがテンポの手がかりになる。さらに、やり取りの中で長さが少しずつ変化したり、末尾に音が加わったりした。2024年の論文は、こうした特徴が組み合わさることを示した。
+          </p>
+          <p>
+            研究で頻繁に見られた組み合わせは少なくとも143通り。それが143種類の意味に対応するかは分からない。音の構造が見えても、何を伝えたかを知るには、発した場面や相手の反応を確かめる必要がある。
+          </p>
+          <section id="source">
+            <h3>出典・制作</h3>
+            <a href="https://www.nature.com/articles/s41467-024-47221-8"
+              >Sharma ほか（2024）「Contextual and combinatorial structure in sperm whale
+              vocalisations」Nature Communications ↗</a
+            >
+            <p>
+              企画方針・テーマ設定　QIAO
+              YIREN。資料の確認、執筆、図解、ビジュアル制作、実装と検証に生成AIを使用しました。
+            </p>
+          </section>
+        </div>
+      </article>
+      <a href="math.html" class="next math"
+        ><img src="assets/math.webp" alt="" loading="lazy" />
+        <div>
+          <em>NEXT　/　02</em>
+          <h2>その一本を、どう見つける？</h2>
+        </div>
+        <svg
+          aria-hidden="true"
+          width="28"
+          height="18"
+          viewBox="0 0 30 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        >
+          <path d="M0 9h28M20 1l8 8-8 8" /></svg
+      ></a>
+    </main>
+    <nav id="list" aria-label="全６編">
+      <a href="coda.html" aria-current="page"
+        ><em>01</em>クジラの声<svg
+          aria-hidden="true"
+          width="28"
+          height="18"
+          viewBox="0 0 30 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        >
+          <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
+      ><a href="math.html"
+        ><em>02</em>AIと数学<svg
+          aria-hidden="true"
+          width="28"
+          height="18"
+          viewBox="0 0 30 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        >
+          <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
+      ><a href="storm.html"
+        ><em>03</em>台風の進路<svg
+          aria-hidden="true"
+          width="28"
+          height="18"
+          viewBox="0 0 30 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        >
+          <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
+      ><a href="fly.html"
+        ><em>04</em>脳の配線図<svg
+          aria-hidden="true"
+          width="28"
+          height="18"
+          viewBox="0 0 30 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        >
+          <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
+      ><a href="splat.html"
+        ><em>05</em>立体の記憶<svg
+          aria-hidden="true"
+          width="28"
+          height="18"
+          viewBox="0 0 30 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        >
+          <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
+      ><a href="shadow.html"
+        ><em>06</em>ブラックホール<svg
+          aria-hidden="true"
+          width="28"
+          height="18"
+          viewBox="0 0 30 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        >
+          <path d="M0 9h28M20 1l8 8-8 8" /></svg
+      ></a>
+    </nav>
+    <footer>
+      <a class="logo" href="index.html" aria-label="SCOPE トップ"
+        ><svg viewBox="0 0 42 42" width="36" height="36" aria-hidden="true">
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(0.0 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(22.5 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(45.0 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(67.5 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(90.0 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(112.5 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(135.0 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(157.5 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          /></svg
+        >SCOPE</a
+      >
+      <p>
+        QIAO YIREN　｜　朝日新聞社 デジタル編成本部への応募用に自主制作した作品です。<br />同社の公式コンテンツではありません。写真風のビジュアルは生成AIによるイメージです。
+      </p>
+      <a class="top" href="#top" aria-label="ページの先頭へ">↑</a>
+    </footer>
+    <dialog aria-label="特集の目次">
+      <form method="dialog"><button>閉じる　×</button></form>
+      <a href="index.html">特集トップ</a>
+      <nav>
+        <a href="coda.html" aria-current="page"
+          ><em>01</em>クジラの声<svg
+            aria-hidden="true"
+            width="28"
+            height="18"
+            viewBox="0 0 30 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
+        ><a href="math.html"
+          ><em>02</em>AIと数学<svg
+            aria-hidden="true"
+            width="28"
+            height="18"
+            viewBox="0 0 30 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
+        ><a href="storm.html"
+          ><em>03</em>台風の進路<svg
+            aria-hidden="true"
+            width="28"
+            height="18"
+            viewBox="0 0 30 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
+        ><a href="fly.html"
+          ><em>04</em>脳の配線図<svg
+            aria-hidden="true"
+            width="28"
+            height="18"
+            viewBox="0 0 30 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
+        ><a href="splat.html"
+          ><em>05</em>立体の記憶<svg
+            aria-hidden="true"
+            width="28"
+            height="18"
+            viewBox="0 0 30 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
+        ><a href="shadow.html"
+          ><em>06</em>ブラックホール<svg
+            aria-hidden="true"
+            width="28"
+            height="18"
+            viewBox="0 0 30 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <path d="M0 9h28M20 1l8 8-8 8" /></svg
+        ></a>
+      </nav>
+    </dialog>
+  </body>
+</html>

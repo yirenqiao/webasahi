@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>写真の中を、歩けるか。 ｜ SCOPE — QIAO YIREN</title>
+    <meta name="author" content="QIAO YIREN" />
+    <meta
+      name="description"
+      content="視点をずらすと、柱の裏側が現れる。平面の像と三次元の空間の境目を探る。"
+    />
+    <link rel="icon" href="assets/iris.svg" />
+    <link rel="stylesheet" href="assets/style.css" />
+    <script defer src="assets/art.js"></script>
+    <script defer src="assets/splat.js"></script>
+    <script defer src="assets/scope.js"></script>
+  </head>
+  <body id="top" class="splat">
+    <a class="skip" href="#read">本文へ</a>
+    <header>
+      <a class="logo" href="index.html" aria-label="SCOPE トップ"
+        ><svg viewBox="0 0 42 42" width="36" height="36" aria-hidden="true">
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(0.0 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(22.5 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(45.0 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(67.5 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(90.0 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(112.5 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(135.0 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(157.5 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          /></svg
+        >SCOPE</a
+      ><span class="folio">科学とAIの最前線　／　インタラクティブ特集</span>
+      <div>
+        <a href="#source">出典</a><a class="menu" href="#list">目次<i></i></a>
+      </div>
+      <div class="progress"></div>
+    </header>
+    <main>
+      <section class="opening">
+        <div class="cover">
+          <div class="backdrop"><img src="assets/splat.webp" alt="" fetchpriority="high" /></div>
+          <canvas class="fx" aria-hidden="true"></canvas>
+          <div class="covercopy">
+            <div class="kicker"><span>05</span><i></i>SPATIAL COMPUTING</div>
+            <h1>写真の中を、<br />歩けるか。</h1>
+            <p>視点をずらすと、柱の裏側が現れる。<br />平面の像と三次元の空間の境目を探る。</p>
+            <a class="entry" href="#read"
+              ><span
+                ><svg
+                  aria-hidden="true"
+                  width="28"
+                  height="18"
+                  viewBox="0 0 30 18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                >
+                  <path d="M0 9h28M20 1l8 8-8 8" /></svg></span
+              >視点を動かす</a
+            >
+          </div>
+          <span class="caption">模式図</span>
+          <div class="reveal">
+            <b>24 fps</b>
+            <p>Genie 3 が世界を生成する速度（2025年の発表値）</p>
+          </div>
+          <div class="scroll">SCROLL <i></i></div>
+        </div>
+      </section>
+      <section id="read" tabindex="-1">
+        <div class="intro">
+          <div class="topic"><i></i>立体の記憶　/　体験</div>
+          <h2><span>鳥居を、</span><span>横から見る。</span></h2>
+          <p>左右にドラッグして、柱の位置関係を見よう。点を減らしたら、一つずつを大きくするとどうなる？</p>
+        </div>
+        <div class="lab" hidden>
+          <div class="viewport">
+            <canvas id="viz" role="img" aria-label="鳥居を模した点群"></canvas>
+            <div id="readout"></div>
+          </div>
+          <div class="panel">
+            <div class="bar"><span>点群の調整</span><button id="reset">↺　リセット</button></div>
+            <label for="orbit">視点<span aria-hidden="true" id="orbitTxt"></span></label
+            ><input type="range" id="orbit" min="-65" max="65" step="1" value="-24" /><label for="amount"
+              >点の表示率<span aria-hidden="true" id="amountTxt"></span></label
+            ><input type="range" id="amount" min="2" max="100" step="1" value="100" /><label for="radius"
+              >描画サイズ<span aria-hidden="true" id="radiusTxt"></span></label
+            ><input type="range" id="radius" min="30" max="240" step="5" value="100" />
+            <p id="response" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="offline">
+          <b>24 fps　Genie 3 が世界を生成する速度（2025年の発表値）</b>
+          <p>
+            点が少ないと背後が透ける。大きく描くと穴は隠れるが、記録されていなかった形の情報が増えるわけではない。
+          </p>
+        </div>
+        <p class="warning">座標から描いた架空の風景。実写の復元や生成モデルの出力ではありません。</p>
+      </section>
+      <article>
+        <div class="text">
+          <div class="topic"><i></i>研究を読む</div>
+          <h2>見えていなかった背面をどう描くか</h2>
+          <p>
+            柱の手前と奥で、視点を動かしたときのずれ方が違う。この視差が、奥行きを感じる手がかりだ。図では、最初から奥にも点を置いている。点を大きくすると隙間は埋まるが、輪郭は太くなる。
+          </p>
+          <p>
+            2023年に発表された 3D Gaussian Splatting
+            は、複数の写真を手がかりに、空間に広がりや向き、色、不透明度を持つ要素を配置して調整する。図は点の投影を体験するために簡略化したもの。写真からの学習やガウス分布による合成は行っていない。
+          </p>
+          <p>
+            別の方法もある。2025年に公開された世界モデル Genie 3
+            の研究発表では、操作に応じて次の見え方を生成し、720p、毎秒24フレームで数分間の整合性を保つ例を示した。2026年１月に米国の一部ユーザー向けに登場した試作版
+            Project Genie
+            では、当初の生成時間の上限は60秒だった。自然に歩けるように見えても、未知の背面が現実と一致する保証はない。
+          </p>
+          <section id="source">
+            <h3>出典・制作</h3>
+            <a href="https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/"
+              >Kerbl ほか（2023）3D Gaussian Splatting for Real-Time Radiance Field Rendering ↗</a
+            ><a href="https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/"
+              >Google DeepMind（2025）Genie 3 と世界モデル ↗</a
+            ><a
+              href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/project-genie/"
+              >Google（2026年１月）Project Genie 公開時の仕様と制約 ↗</a
+            >
+            <p>
+              企画方針・テーマ設定　QIAO
+              YIREN。資料の確認、執筆、図解、ビジュアル制作、実装と検証に生成AIを使用しました。
+            </p>
+          </section>
+        </div>
+      </article>
+      <a href="shadow.html" class="next shadow"
+        ><img src="assets/shadow.webp" alt="" loading="lazy" />
+        <div>
+          <em>NEXT　/　06</em>
+          <h2>見えない穴を、どう写す。</h2>
+        </div>
+        <svg
+          aria-hidden="true"
+          width="28"
+          height="18"
+          viewBox="0 0 30 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        >
+          <path d="M0 9h28M20 1l8 8-8 8" /></svg
+      ></a>
+    </main>
+    <nav id="list" aria-label="全６編">
+      <a href="coda.html"
+        ><em>01</em>クジラの声<svg
+          aria-hidden="true"
+          width="28"
+          height="18"
+          viewBox="0 0 30 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        >
+          <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
+      ><a href="math.html"
+        ><em>02</em>AIと数学<svg
+          aria-hidden="true"
+          width="28"
+          height="18"
+          viewBox="0 0 30 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        >
+          <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
+      ><a href="storm.html"
+        ><em>03</em>台風の進路<svg
+          aria-hidden="true"
+          width="28"
+          height="18"
+          viewBox="0 0 30 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        >
+          <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
+      ><a href="fly.html"
+        ><em>04</em>脳の配線図<svg
+          aria-hidden="true"
+          width="28"
+          height="18"
+          viewBox="0 0 30 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        >
+          <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
+      ><a href="splat.html" aria-current="page"
+        ><em>05</em>立体の記憶<svg
+          aria-hidden="true"
+          width="28"
+          height="18"
+          viewBox="0 0 30 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        >
+          <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
+      ><a href="shadow.html"
+        ><em>06</em>ブラックホール<svg
+          aria-hidden="true"
+          width="28"
+          height="18"
+          viewBox="0 0 30 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        >
+          <path d="M0 9h28M20 1l8 8-8 8" /></svg
+      ></a>
+    </nav>
+    <footer>
+      <a class="logo" href="index.html" aria-label="SCOPE トップ"
+        ><svg viewBox="0 0 42 42" width="36" height="36" aria-hidden="true">
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(0.0 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(22.5 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(45.0 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(67.5 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(90.0 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(112.5 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(135.0 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          />
+          <ellipse
+            cx="21"
+            cy="21"
+            rx="8"
+            ry="19"
+            transform="rotate(157.5 21 21)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          /></svg
+        >SCOPE</a
+      >
+      <p>
+        QIAO YIREN　｜　朝日新聞社 デジタル編成本部への応募用に自主制作した作品です。<br />同社の公式コンテンツではありません。写真風のビジュアルは生成AIによるイメージです。
+      </p>
+      <a class="top" href="#top" aria-label="ページの先頭へ">↑</a>
+    </footer>
+    <dialog aria-label="特集の目次">
+      <form method="dialog"><button>閉じる　×</button></form>
+      <a href="index.html">特集トップ</a>
+      <nav>
+        <a href="coda.html"
+          ><em>01</em>クジラの声<svg
+            aria-hidden="true"
+            width="28"
+            height="18"
+            viewBox="0 0 30 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
+        ><a href="math.html"
+          ><em>02</em>AIと数学<svg
+            aria-hidden="true"
+            width="28"
+            height="18"
+            viewBox="0 0 30 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
+        ><a href="storm.html"
+          ><em>03</em>台風の進路<svg
+            aria-hidden="true"
+            width="28"
+            height="18"
+            viewBox="0 0 30 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
+        ><a href="fly.html"
+          ><em>04</em>脳の配線図<svg
+            aria-hidden="true"
+            width="28"
+            height="18"
+            viewBox="0 0 30 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
+        ><a href="splat.html" aria-current="page"
+          ><em>05</em>立体の記憶<svg
+            aria-hidden="true"
+            width="28"
+            height="18"
+            viewBox="0 0 30 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
+        ><a href="shadow.html"
+          ><em>06</em>ブラックホール<svg
+            aria-hidden="true"
+            width="28"
+            height="18"
+            viewBox="0 0 30 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <path d="M0 9h28M20 1l8 8-8 8" /></svg
+        ></a>
+      </nav>
+    </dialog>
+  </body>
+</html>
