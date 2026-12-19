@@ -1747,3 +1747,8 @@ section[tabindex="-1"]:focus {
     height: 60svh;
   }
 }
+/* Frame the backspace key at the center of the close-up. */
+.p3 .detail .photo {
+  scale: 1.32;
+  transform-origin: 62% 50%;
+}
