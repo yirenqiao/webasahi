@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="author" content="QIAO YIREN" />
+    <title>光と光が、闇をつくる。｜LUMEN — 光の旅</title>
+    <meta
+      name="description"
+      content="同じ光を二つのすき間に通す。光を足したはずの壁に、なぜ暗い場所ができるのか。"
+    />
+    <link rel="icon" href="assets/light.svg" />
+    <link rel="preload" href="assets/bodoni.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="assets/light.css" />
+    <script defer src="assets/slits.js"></script>
+    <script defer src="assets/optics.js"></script>
+  </head>
+  <body id="top" class="slits">
+    <a class="skip" href="#read">本文へ</a>
+    <header>
+      <a class="brand" href="index.html"
+        ><svg class="mark" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor">
+          <path transform="rotate(0.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(7.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(15.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(22.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(30.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(37.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(45.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(52.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(60.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(67.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(75.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(82.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(90.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(97.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(105.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(112.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(120.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(127.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(135.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(142.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(150.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(157.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(165.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(172.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(180.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(187.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(195.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(202.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(210.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(217.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(225.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(232.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(240.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(247.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(255.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(262.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(270.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(277.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(285.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(292.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(300.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(307.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(315.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(322.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(330.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(337.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(345.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(352.5)" d="M0 7V17" stroke-width="1.2" /></svg
+        >LUMEN</a
+      >
+      <div class="chapter">03　／　二重スリット</div>
+      <div class="tools">
+        <a href="#source">出典</a><a class="menu" href="#chapters">目次<span></span></a>
+      </div>
+      <i class="meter"></i>
+    </header>
+    <main>
+      <section class="reel" aria-label="二重スリット">
+        <div id="play" tabindex="-1"></div>
+        <div class="stage">
+          <section class="lab" tabindex="-1" hidden aria-label="光のシミュレーション">
+            <div class="space">
+              <canvas
+                role="img"
+                aria-label="二つの波の重なりと、スクリーン上の明暗を表す模式図。"
+                id="scene"
+              ></canvas>
+              <div class="status" id="status"></div>
+            </div>
+            <div class="instruments">
+              <div class="eyebrow"><i></i>03　二重スリットのモデル</div>
+              <h2>二つ目の<br />すき間を開く。</h2>
+              <p>
+                光の通り道を一つにしたら、もう一度二つに戻そう。すき間の間隔を広げると、明るい縞はどうなる？
+              </p>
+              <div class="controls">
+                <div class="modes" role="group" aria-label="開いたすき間">
+                  <button data-choice="0" aria-pressed="true">二つ</button
+                  ><button data-choice="1" aria-pressed="false">一つ</button>
+                </div>
+                <div class="input">
+                  <label for="gap">すき間の間隔<span id="gapVal" aria-hidden="true"></span></label
+                  ><input type="range" id="gap" min="100" max="400" value="200" step="10" />
+                </div>
+                <div class="input">
+                  <label for="wave">光の波長<span id="waveVal" aria-hidden="true"></span></label
+                  ><input type="range" id="wave" min="400" max="700" value="600" step="10" />
+                </div>
+              </div>
+              <p class="response" aria-live="polite"></p>
+              <div class="links"><button id="reset">↺　リセット</button><a href="#read">解説を読む ↓</a></div>
+            </div>
+          </section>
+          <div class="photo">
+            <img class="fig" src="assets/3.webp" alt="" fetchpriority="high" />
+            <div class="byline"><span>03</span> Interference</div>
+            <div class="headline">
+              <h1><span>光と光が、</span><span>闇をつくる。</span></h1>
+              <div class="promise">
+                <p>同じ光を二つのすき間に通す。光を足したはずの壁に、なぜ暗い場所ができるのか。</p>
+                <a class="down" href="#read" data-start="光を重ねる"
+                  ><i
+                    ><svg
+                      viewBox="0 0 32 18"
+                      fill="none"
+                      width="32"
+                      height="18"
+                      stroke="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d="M0 9H30L22 1m8 8-8 8" /></svg></i
+                  >解説を読む</a
+                >
+              </div>
+            </div>
+            <span class="tag">イメージ</span>
+          </div>
+        </div>
+      </section>
+      <article id="read" tabindex="-1">
+        <div class="reading">
+          <aside>
+            <div class="eyebrow"><i></i>03　二重スリット</div>
+            <strong>6 mm</strong>
+            <p>初期条件での、隣り合う明るい縞の間隔（近似値）</p>
+            <figure class="note">
+              <svg viewBox="0 0 320 154" aria-hidden="true" fill="none" stroke-width="1.35">
+                <path class="ink" d="M8 37h118m8 0h52m8 0h118 M8 126H312" pathLength="1" />
+                <text fill="currentColor" x="160" y="24" text-anchor="middle">二つのすき間</text>
+                <text fill="currentColor" x="160" y="147" text-anchor="middle">明</text>
+                <text fill="currentColor" x="232" y="147" text-anchor="middle">暗</text>
+                <path class="blue trace" d="M130 37L160 126 190 37" pathLength="1" />
+                <path class="red trace" d="M130 37L232 126 190 37" pathLength="1" />
+                <circle class="cell" cx="160" cy="126" r="4" />
+                <circle class="ink" cx="232" cy="126" r="4" />
+              </svg>
+              <figcaption>
+                二つの道のりが等しければ明るい。半波長ずれると暗くなる。図は縮尺を変えている。
+              </figcaption>
+            </figure>
+          </aside>
+          <div class="copy">
+            <h2>片方を閉じると明るくなる場所</h2>
+            <p>
+              水面に広がる波を思い浮かべてみる。二つの波の山と山が出会う場所では、より高い山になる。山と谷が同じ大きさなら、重なった瞬間に打ち消し合う。光にもこの性質がある。
+            </p>
+            <p>
+              位相のそろった光が二つの小さなすき間から出て、壁の一点に届く。二つの道のりの差が波長の整数倍なら明るく、半波長の奇数倍なら暗くなる。暗い場所では、片方を閉じることで、かえって光が届く。
+            </p>
+            <p>
+              壁が十分に遠く、中央に近い範囲では、明るい縞の間隔は「波長 × 壁までの距離 ÷
+              すき間の間隔」で近似できる。赤から青へ、波長を短くしても縞は詰まっていく。
+            </p>
+            <div class="plain">
+              波長600 nm、すき間の間隔0.20 mm、壁までの距離２ m のとき、中央付近の明るい縞の間隔は約６
+              mm。すき間の間隔を倍にすると、縞の間隔は約３ mmになる。
+            </div>
+            <details open>
+              <summary>図の読み方と限界</summary>
+              <p>
+                壁まで２
+                m。すき間の幅による回折の包絡線は省略し、同じ振幅の２波を仮定。波面の図は縮尺を変えた模式図です。表紙のプリズムは光学のイメージです。
+              </p>
+            </details>
+            <section id="source">
+              <h3>出典と制作</h3>
+              <a
+                href="https://openstax.org/books/university-physics-volume-3/pages/3-2-mathematics-of-interference"
+                >OpenStax｜University Physics Vol. 3, 3.2 Mathematics of Interference ↗</a
+              >
+              <p>
+                テーマ・演出方針　QIAO
+                YIREN。資料の照合、執筆、画像制作、図解、実装と検証に生成AIを使用しました。
+              </p>
+            </section>
+          </div>
+        </div>
+      </article>
+      <a class="next aurora" href="aurora.html"
+        ><img src="assets/4.webp" loading="lazy" alt="" />
+        <div>
+          <small>NEXT　／　04</small>
+          <h2>夜空に降りる、光の幕。</h2>
+        </div>
+        <svg viewBox="0 0 32 18" fill="none" width="32" height="18" stroke="currentColor" aria-hidden="true">
+          <path d="M0 9H30L22 1m8 8-8 8" /></svg
+      ></a>
+    </main>
+    <div id="chapters">
+      <nav aria-label="六つの物語">
+        <a href="tide.html"
+          ><b>01</b>生物発光<span lang="en">Living Light</span
+          ><svg
+            viewBox="0 0 32 18"
+            fill="none"
+            width="32"
+            height="18"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M0 9H30L22 1m8 8-8 8" /></svg></a
+        ><a href="film.html"
+          ><b>02</b>薄膜干渉<span lang="en">Thin Film</span
+          ><svg
+            viewBox="0 0 32 18"
+            fill="none"
+            width="32"
+            height="18"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M0 9H30L22 1m8 8-8 8" /></svg></a
+        ><a href="slits.html" aria-current="page"
+          ><b>03</b>二重スリット<span lang="en">Interference</span
+          ><svg
+            viewBox="0 0 32 18"
+            fill="none"
+            width="32"
+            height="18"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M0 9H30L22 1m8 8-8 8" /></svg></a
+        ><a href="aurora.html"
+          ><b>04</b>極光<span lang="en">Aurora</span
+          ><svg
+            viewBox="0 0 32 18"
+            fill="none"
+            width="32"
+            height="18"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M0 9H30L22 1m8 8-8 8" /></svg></a
+        ><a href="transit.html"
+          ><b>05</b>系外惑星<span lang="en">Transit</span
+          ><svg
+            viewBox="0 0 32 18"
+            fill="none"
+            width="32"
+            height="18"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M0 9H30L22 1m8 8-8 8" /></svg></a
+        ><a href="lens.html"
+          ><b>06</b>重力レンズ<span lang="en">Einstein Ring</span
+          ><svg
+            viewBox="0 0 32 18"
+            fill="none"
+            width="32"
+            height="18"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M0 9H30L22 1m8 8-8 8" /></svg
+        ></a>
+      </nav>
+    </div>
+    <footer>
+      <a href="index.html" class="brand"
+        ><svg class="mark" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor">
+          <path transform="rotate(0.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(7.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(15.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(22.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(30.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(37.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(45.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(52.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(60.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(67.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(75.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(82.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(90.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(97.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(105.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(112.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(120.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(127.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(135.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(142.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(150.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(157.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(165.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(172.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(180.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(187.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(195.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(202.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(210.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(217.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(225.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(232.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(240.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(247.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(255.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(262.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(270.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(277.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(285.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(292.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(300.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(307.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(315.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(322.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(330.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(337.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(345.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(352.5)" d="M0 7V17" stroke-width="1.2" /></svg
+        >QIAO YIREN</a
+      >
+      <p>
+        朝日新聞社 デジタル編成本部への応募用に自主制作した作品です。同社の公式特集ではありません。<br />写真風の画像はすべて生成AIによるイメージです。
+      </p>
+      <a href="#top" aria-label="ページの先頭へ">↑</a>
+    </footer>
+    <dialog aria-label="目次">
+      <form method="dialog"><button>閉じる　×</button></form>
+      <a class="home" href="index.html">光の旅　トップ</a>
+      <nav aria-label="六つの物語">
+        <a href="tide.html"
+          ><b>01</b>生物発光<span lang="en">Living Light</span
+          ><svg
+            viewBox="0 0 32 18"
+            fill="none"
+            width="32"
+            height="18"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M0 9H30L22 1m8 8-8 8" /></svg></a
+        ><a href="film.html"
+          ><b>02</b>薄膜干渉<span lang="en">Thin Film</span
+          ><svg
+            viewBox="0 0 32 18"
+            fill="none"
+            width="32"
+            height="18"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M0 9H30L22 1m8 8-8 8" /></svg></a
+        ><a href="slits.html" aria-current="page"
+          ><b>03</b>二重スリット<span lang="en">Interference</span
+          ><svg
+            viewBox="0 0 32 18"
+            fill="none"
+            width="32"
+            height="18"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M0 9H30L22 1m8 8-8 8" /></svg></a
+        ><a href="aurora.html"
+          ><b>04</b>極光<span lang="en">Aurora</span
+          ><svg
+            viewBox="0 0 32 18"
+            fill="none"
+            width="32"
+            height="18"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M0 9H30L22 1m8 8-8 8" /></svg></a
+        ><a href="transit.html"
+          ><b>05</b>系外惑星<span lang="en">Transit</span
+          ><svg
+            viewBox="0 0 32 18"
+            fill="none"
+            width="32"
+            height="18"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M0 9H30L22 1m8 8-8 8" /></svg></a
+        ><a href="lens.html"
+          ><b>06</b>重力レンズ<span lang="en">Einstein Ring</span
+          ><svg
+            viewBox="0 0 32 18"
+            fill="none"
+            width="32"
+            height="18"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M0 9H30L22 1m8 8-8 8" /></svg
+        ></a>
+      </nav>
+    </dialog>
+  </body>
+</html>

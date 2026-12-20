@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="author" content="QIAO YIREN" />
+    <title>夜空に降りる、光の幕。｜LUMEN — 光の旅</title>
+    <meta
+      name="description"
+      content="同じ夜空に重なる赤と緑。オーロラの色から、光が生まれた高さを読み取れるだろうか。"
+    />
+    <link rel="icon" href="assets/light.svg" />
+    <link rel="preload" href="assets/bodoni.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="assets/light.css" />
+    <script defer src="assets/aurora.js"></script>
+    <script defer src="assets/optics.js"></script>
+  </head>
+  <body id="top" class="aurora">
+    <a class="skip" href="#read">本文へ</a>
+    <header>
+      <a class="brand" href="index.html"
+        ><svg class="mark" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor">
+          <path transform="rotate(0.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(7.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(15.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(22.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(30.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(37.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(45.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(52.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(60.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(67.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(75.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(82.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(90.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(97.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(105.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(112.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(120.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(127.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(135.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(142.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(150.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(157.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(165.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(172.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(180.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(187.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(195.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(202.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(210.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(217.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(225.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(232.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(240.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(247.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(255.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(262.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(270.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(277.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(285.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(292.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(300.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(307.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(315.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(322.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(330.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(337.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(345.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(352.5)" d="M0 7V17" stroke-width="1.2" /></svg
+        >LUMEN</a
+      >
+      <div class="chapter">04　／　極光</div>
+      <div class="tools">
+        <a href="#source">出典</a><a class="menu" href="#chapters">目次<span></span></a>
+      </div>
+      <i class="meter"></i>
+    </header>
+    <main>
+      <section class="reel" aria-label="極光">
+        <div id="play" tabindex="-1"></div>
+        <div class="stage">
+          <section class="lab" tabindex="-1" hidden aria-label="光のシミュレーション">
+            <div class="space">
+              <canvas
+                role="img"
+                aria-label="高度によって異なるオーロラの色の目安を、地上からの断面として示す。"
+                id="scene"
+              ></canvas>
+              <div class="status" id="status"></div>
+            </div>
+            <div class="instruments">
+              <div class="eyebrow"><i></i>04　極光のモデル</div>
+              <h2>色の層を、<br />一枚ずつ見る。</h2>
+              <p>
+                赤・緑・ピンクを切り替えて、発光する高度の目安を見比べよう。左右になぞると、光のひだが動く。
+              </p>
+              <div class="controls">
+                <div class="modes" role="group" aria-label="光の層">
+                  <button data-choice="0" aria-pressed="true">全体</button
+                  ><button data-choice="1" aria-pressed="false">赤</button
+                  ><button data-choice="2" aria-pressed="false">緑</button
+                  ><button data-choice="3" aria-pressed="false">ピンク</button>
+                </div>
+                <div class="input">
+                  <label for="fold">ひだの位置<span id="foldVal" aria-hidden="true"></span></label
+                  ><input type="range" id="fold" min="0" max="100" value="45" step="1" />
+                </div>
+                <button id="wind" class="action">幕を動かす</button>
+              </div>
+              <p class="response" aria-live="polite"></p>
+              <div class="links"><button id="reset">↺　リセット</button><a href="#read">解説を読む ↓</a></div>
+            </div>
+          </section>
+          <div class="photo">
+            <img class="fig" src="assets/4.webp" alt="" fetchpriority="high" />
+            <div class="byline"><span>04</span> Aurora</div>
+            <div class="headline">
+              <h1><span>夜空に降りる、</span><span>光の幕。</span></h1>
+              <div class="promise">
+                <p>同じ夜空に重なる赤と緑。オーロラの色から、光が生まれた高さを読み取れるだろうか。</p>
+                <a class="down" href="#read" data-start="光の層を分ける"
+                  ><i
+                    ><svg
+                      viewBox="0 0 32 18"
+                      fill="none"
+                      width="32"
+                      height="18"
+                      stroke="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d="M0 9H30L22 1m8 8-8 8" /></svg></i
+                  >解説を読む</a
+                >
+              </div>
+            </div>
+            <span class="tag">イメージ</span>
+          </div>
+        </div>
+      </section>
+      <article id="read" tabindex="-1">
+        <div class="reading">
+          <aside>
+            <div class="eyebrow"><i></i>04　極光</div>
+            <strong>80<span>〜</span>500 km</strong>
+            <p>NOAA が示す、オーロラが発生する典型的な高度</p>
+            <figure class="note">
+              <svg viewBox="0 0 320 154" aria-hidden="true" fill="none" stroke-width="1.35">
+                <path class="ink" d="M53 13V136H312" pathLength="1" />
+                <text fill="currentColor" x="25" y="139" text-anchor="middle">地上</text>
+                <text fill="currentColor" x="23" y="88" text-anchor="middle">100</text>
+                <text fill="currentColor" x="23" y="38" text-anchor="middle">200</text>
+                <text fill="currentColor" x="23" y="17" text-anchor="middle">km</text>
+                <path class="dim" d="M53 36H312" pathLength="1" />
+                <path class="dim" d="M53 86H312" pathLength="1" />
+                <path class="red trace" d="M74 7.00v29" pathLength="1" />
+                <path class="green trace" d="M74 36.00v50" pathLength="1" />
+                <path class="pink trace" d="M74 86.00v10" pathLength="1" />
+                <path class="red trace" d="M77 8.19v29" pathLength="1" />
+                <path class="green trace" d="M77 37.19v50" pathLength="1" />
+                <path class="pink trace" d="M77 87.19v10" pathLength="1" />
+                <path class="red trace" d="M80 9.31v29" pathLength="1" />
+                <path class="green trace" d="M80 38.31v50" pathLength="1" />
+                <path class="pink trace" d="M80 88.31v10" pathLength="1" />
+                <path class="red trace" d="M83 10.30v29" pathLength="1" />
+                <path class="green trace" d="M83 39.30v50" pathLength="1" />
+                <path class="pink trace" d="M83 89.30v10" pathLength="1" />
+                <path class="red trace" d="M86 11.10v29" pathLength="1" />
+                <path class="green trace" d="M86 40.10v50" pathLength="1" />
+                <path class="pink trace" d="M86 90.10v10" pathLength="1" />
+                <path class="red trace" d="M89 11.66v29" pathLength="1" />
+                <path class="green trace" d="M89 40.66v50" pathLength="1" />
+                <path class="pink trace" d="M89 90.66v10" pathLength="1" />
+                <path class="red trace" d="M92 11.96v29" pathLength="1" />
+                <path class="green trace" d="M92 40.96v50" pathLength="1" />
+                <path class="pink trace" d="M92 90.96v10" pathLength="1" />
+                <path class="red trace" d="M95 11.97v29" pathLength="1" />
+                <path class="green trace" d="M95 40.97v50" pathLength="1" />
+                <path class="pink trace" d="M95 90.97v10" pathLength="1" />
+                <path class="red trace" d="M98 11.70v29" pathLength="1" />
+                <path class="green trace" d="M98 40.70v50" pathLength="1" />
+                <path class="pink trace" d="M98 90.70v10" pathLength="1" />
+                <path class="red trace" d="M101 11.16v29" pathLength="1" />
+                <path class="green trace" d="M101 40.16v50" pathLength="1" />
+                <path class="pink trace" d="M101 90.16v10" pathLength="1" />
+                <path class="red trace" d="M104 10.38v29" pathLength="1" />
+                <path class="green trace" d="M104 39.38v50" pathLength="1" />
+                <path class="pink trace" d="M104 89.38v10" pathLength="1" />
+                <path class="red trace" d="M107 9.40v29" pathLength="1" />
+                <path class="green trace" d="M107 38.40v50" pathLength="1" />
+                <path class="pink trace" d="M107 88.40v10" pathLength="1" />
+                <path class="red trace" d="M110 8.29v29" pathLength="1" />
+                <path class="green trace" d="M110 37.29v50" pathLength="1" />
+                <path class="pink trace" d="M110 87.29v10" pathLength="1" />
+                <path class="red trace" d="M113 7.11v29" pathLength="1" />
+                <path class="green trace" d="M113 36.11v50" pathLength="1" />
+                <path class="pink trace" d="M113 86.11v10" pathLength="1" />
+                <path class="red trace" d="M116 5.92v29" pathLength="1" />
+                <path class="green trace" d="M116 34.92v50" pathLength="1" />
+                <path class="pink trace" d="M116 84.92v10" pathLength="1" />
+                <path class="red trace" d="M119 4.79v29" pathLength="1" />
+                <path class="green trace" d="M119 33.79v50" pathLength="1" />
+                <path class="pink trace" d="M119 83.79v10" pathLength="1" />
+                <path class="red trace" d="M122 3.79v29" pathLength="1" />
+                <path class="green trace" d="M122 32.79v50" pathLength="1" />
+                <path class="pink trace" d="M122 82.79v10" pathLength="1" />
+                <path class="red trace" d="M125 2.97v29" pathLength="1" />
+                <path class="green trace" d="M125 31.97v50" pathLength="1" />
+                <path class="pink trace" d="M125 81.97v10" pathLength="1" />
+                <path class="red trace" d="M128 2.38v29" pathLength="1" />
+                <path class="green trace" d="M128 31.38v50" pathLength="1" />
+                <path class="pink trace" d="M128 81.38v10" pathLength="1" />
+                <path class="red trace" d="M131 2.06v29" pathLength="1" />
+                <path class="green trace" d="M131 31.06v50" pathLength="1" />
+                <path class="pink trace" d="M131 81.06v10" pathLength="1" />
+                <path class="red trace" d="M134 2.02v29" pathLength="1" />
+                <path class="green trace" d="M134 31.02v50" pathLength="1" />
+                <path class="pink trace" d="M134 81.02v10" pathLength="1" />
+                <path class="red trace" d="M137 2.27v29" pathLength="1" />
+                <path class="green trace" d="M137 31.27v50" pathLength="1" />
+                <path class="pink trace" d="M137 81.27v10" pathLength="1" />
+                <path class="red trace" d="M140 2.78v29" pathLength="1" />
+                <path class="green trace" d="M140 31.78v50" pathLength="1" />
+                <path class="pink trace" d="M140 81.78v10" pathLength="1" />
+                <path class="red trace" d="M143 3.54v29" pathLength="1" />
+                <path class="green trace" d="M143 32.54v50" pathLength="1" />
+                <path class="pink trace" d="M143 82.54v10" pathLength="1" />
+                <path class="red trace" d="M146 4.50v29" pathLength="1" />
+                <path class="green trace" d="M146 33.50v50" pathLength="1" />
+                <path class="pink trace" d="M146 83.50v10" pathLength="1" />
+                <path class="red trace" d="M149 5.60v29" pathLength="1" />
+                <path class="green trace" d="M149 34.60v50" pathLength="1" />
+                <path class="pink trace" d="M149 84.60v10" pathLength="1" />
+                <path class="red trace" d="M152 6.78v29" pathLength="1" />
+                <path class="green trace" d="M152 35.78v50" pathLength="1" />
+                <path class="pink trace" d="M152 85.78v10" pathLength="1" />
+                <path class="red trace" d="M155 7.98v29" pathLength="1" />
+                <path class="green trace" d="M155 36.98v50" pathLength="1" />
+                <path class="pink trace" d="M155 86.98v10" pathLength="1" />
+                <path class="red trace" d="M158 9.12v29" pathLength="1" />
+                <path class="green trace" d="M158 38.12v50" pathLength="1" />
+                <path class="pink trace" d="M158 88.12v10" pathLength="1" />
+                <path class="red trace" d="M161 10.13v29" pathLength="1" />
+                <path class="green trace" d="M161 39.13v50" pathLength="1" />
+                <path class="pink trace" d="M161 89.13v10" pathLength="1" />
+                <path class="red trace" d="M164 10.97v29" pathLength="1" />
+                <path class="green trace" d="M164 39.97v50" pathLength="1" />
+                <path class="pink trace" d="M164 89.97v10" pathLength="1" />
+                <path class="red trace" d="M167 11.58v29" pathLength="1" />
+                <path class="green trace" d="M167 40.58v50" pathLength="1" />
+                <path class="pink trace" d="M167 90.58v10" pathLength="1" />
+                <path class="red trace" d="M170 11.92v29" pathLength="1" />
+                <path class="green trace" d="M170 40.92v50" pathLength="1" />
+                <path class="pink trace" d="M170 90.92v10" pathLength="1" />
+                <path class="red trace" d="M173 11.99v29" pathLength="1" />
+                <path class="green trace" d="M173 40.99v50" pathLength="1" />
+                <path class="pink trace" d="M173 90.99v10" pathLength="1" />
+                <path class="red trace" d="M176 11.77v29" pathLength="1" />
+                <path class="green trace" d="M176 40.77v50" pathLength="1" />
+                <path class="pink trace" d="M176 90.77v10" pathLength="1" />
+                <path class="red trace" d="M179 11.27v29" pathLength="1" />
+                <path class="green trace" d="M179 40.27v50" pathLength="1" />
+                <path class="pink trace" d="M179 90.27v10" pathLength="1" />
+                <path class="red trace" d="M182 10.53v29" pathLength="1" />
+                <path class="green trace" d="M182 39.53v50" pathLength="1" />
+                <path class="pink trace" d="M182 89.53v10" pathLength="1" />
+                <path class="red trace" d="M185 9.59v29" pathLength="1" />
+                <path class="green trace" d="M185 38.59v50" pathLength="1" />
+                <path class="pink trace" d="M185 88.59v10" pathLength="1" />
+                <path class="red trace" d="M188 8.50v29" pathLength="1" />
+                <path class="green trace" d="M188 37.50v50" pathLength="1" />
+                <path class="pink trace" d="M188 87.50v10" pathLength="1" />
+                <path class="red trace" d="M191 7.32v29" pathLength="1" />
+                <path class="green trace" d="M191 36.32v50" pathLength="1" />
+                <path class="pink trace" d="M191 86.32v10" pathLength="1" />
+                <path class="red trace" d="M194 6.13v29" pathLength="1" />
+                <path class="green trace" d="M194 35.13v50" pathLength="1" />
+                <path class="pink trace" d="M194 85.13v10" pathLength="1" />
+                <path class="red trace" d="M197 4.98v29" pathLength="1" />
+                <path class="green trace" d="M197 33.98v50" pathLength="1" />
+                <path class="pink trace" d="M197 83.98v10" pathLength="1" />
+                <path class="red trace" d="M200 3.95v29" pathLength="1" />
+                <path class="green trace" d="M200 32.95v50" pathLength="1" />
+                <path class="pink trace" d="M200 82.95v10" pathLength="1" />
+                <path class="red trace" d="M203 3.10v29" pathLength="1" />
+                <path class="green trace" d="M203 32.10v50" pathLength="1" />
+                <path class="pink trace" d="M203 82.10v10" pathLength="1" />
+                <path class="red trace" d="M206 2.47v29" pathLength="1" />
+                <path class="green trace" d="M206 31.47v50" pathLength="1" />
+                <path class="pink trace" d="M206 81.47v10" pathLength="1" />
+                <text fill="currentColor" x="252" y="25" text-anchor="middle">酸素・赤</text>
+                <text fill="currentColor" x="252" y="64" text-anchor="middle">酸素・緑</text>
+                <text fill="currentColor" x="260" y="103" text-anchor="middle">窒素・ピンク</text>
+              </svg>
+              <figcaption>発光する高さの目安。実際には色の境目が重なる。</figcaption>
+            </figure>
+          </aside>
+          <div class="copy">
+            <h2>同じ酸素でも、色は違う</h2>
+            <p>
+              地球の磁場に沿ってやってくる電子が、上空の酸素や窒素にぶつかる。エネルギーを受け取った原子や分子が、より低いエネルギーの状態に戻るとき、光を放つ。
+            </p>
+            <p>
+              NASA が示す高度の目安では、酸素が放つ緑の光はおよそ100〜200 kmに現れやすい。さらに上空、200
+              kmを超えるあたりでは、同じ酸素が放つ赤い光も目立つ。光の幕の下端をピンクに染めるのは窒素だ。
+            </p>
+            <p>
+              地上から見た空には、手前の幕と遠くの幕が重なって映る。窒素による青も、緑と近い高度に現れることがある。色は発光する場所を探る手がかりだが、色だけで高さが一つに決まるわけではない。
+            </p>
+            <div class="plain">
+              目安は酸素の赤が約200 km以上、酸素の緑が約100〜200 km、窒素によるピンクが約100
+              km以下。高さの範囲は重なり、境界で急に色が切り替わるわけではない。
+            </div>
+            <details open>
+              <summary>図の読み方と限界</summary>
+              <p>
+                代表的な３色を抜き出した鉛直断面の模式図。色の強さとひだの動きは演出で、特定の夜の観測データではありません。
+              </p>
+            </details>
+            <section id="source">
+              <h3>出典と制作</h3>
+              <a href="https://science.nasa.gov/sun/auroras/"
+                >NASA Science｜Auroras, The Colors of Auroras ↗</a
+              ><a href="https://www.swpc.noaa.gov/phenomena/aurora">NOAA 宇宙天気予報センター｜Aurora ↗</a>
+              <p>
+                テーマ・演出方針　QIAO
+                YIREN。資料の照合、執筆、画像制作、図解、実装と検証に生成AIを使用しました。
+              </p>
+            </section>
+          </div>
+        </div>
+      </article>
+      <a class="next transit" href="transit.html"
+        ><img src="assets/5.webp" loading="lazy" alt="" />
+        <div>
+          <small>NEXT　／　05</small>
+          <h2>星が陰ると、惑星が見える。</h2>
+        </div>
+        <svg viewBox="0 0 32 18" fill="none" width="32" height="18" stroke="currentColor" aria-hidden="true">
+          <path d="M0 9H30L22 1m8 8-8 8" /></svg
+      ></a>
+    </main>
+    <div id="chapters">
+      <nav aria-label="六つの物語">
+        <a href="tide.html"
+          ><b>01</b>生物発光<span lang="en">Living Light</span
+          ><svg
+            viewBox="0 0 32 18"
+            fill="none"
+            width="32"
+            height="18"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M0 9H30L22 1m8 8-8 8" /></svg></a
+        ><a href="film.html"
+          ><b>02</b>薄膜干渉<span lang="en">Thin Film</span
+          ><svg
+            viewBox="0 0 32 18"
+            fill="none"
+            width="32"
+            height="18"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M0 9H30L22 1m8 8-8 8" /></svg></a
+        ><a href="slits.html"
+          ><b>03</b>二重スリット<span lang="en">Interference</span
+          ><svg
+            viewBox="0 0 32 18"
+            fill="none"
+            width="32"
+            height="18"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M0 9H30L22 1m8 8-8 8" /></svg></a
+        ><a href="aurora.html" aria-current="page"
+          ><b>04</b>極光<span lang="en">Aurora</span
+          ><svg
+            viewBox="0 0 32 18"
+            fill="none"
+            width="32"
+            height="18"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M0 9H30L22 1m8 8-8 8" /></svg></a
+        ><a href="transit.html"
+          ><b>05</b>系外惑星<span lang="en">Transit</span
+          ><svg
+            viewBox="0 0 32 18"
+            fill="none"
+            width="32"
+            height="18"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M0 9H30L22 1m8 8-8 8" /></svg></a
+        ><a href="lens.html"
+          ><b>06</b>重力レンズ<span lang="en">Einstein Ring</span
+          ><svg
+            viewBox="0 0 32 18"
+            fill="none"
+            width="32"
+            height="18"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M0 9H30L22 1m8 8-8 8" /></svg
+        ></a>
+      </nav>
+    </div>
+    <footer>
+      <a href="index.html" class="brand"
+        ><svg class="mark" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor">
+          <path transform="rotate(0.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(7.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(15.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(22.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(30.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(37.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(45.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(52.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(60.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(67.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(75.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(82.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(90.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(97.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(105.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(112.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(120.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(127.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(135.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(142.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(150.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(157.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(165.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(172.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(180.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(187.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(195.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(202.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(210.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(217.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(225.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(232.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(240.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(247.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(255.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(262.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(270.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(277.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(285.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(292.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(300.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(307.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(315.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(322.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(330.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(337.5)" d="M0 7V17" stroke-width="1.2" />
+          <path transform="rotate(345.0)" d="M0 7V22" stroke-width="1.2" />
+          <path transform="rotate(352.5)" d="M0 7V17" stroke-width="1.2" /></svg
+        >QIAO YIREN</a
+      >
+      <p>
+        朝日新聞社 デジタル編成本部への応募用に自主制作した作品です。同社の公式特集ではありません。<br />写真風の画像はすべて生成AIによるイメージです。
+      </p>
+      <a href="#top" aria-label="ページの先頭へ">↑</a>
+    </footer>
+    <dialog aria-label="目次">
+      <form method="dialog"><button>閉じる　×</button></form>
+      <a class="home" href="index.html">光の旅　トップ</a>
+      <nav aria-label="六つの物語">
+        <a href="tide.html"
+          ><b>01</b>生物発光<span lang="en">Living Light</span
+          ><svg
+            viewBox="0 0 32 18"
+            fill="none"
+            width="32"
+            height="18"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M0 9H30L22 1m8 8-8 8" /></svg></a
+        ><a href="film.html"
+          ><b>02</b>薄膜干渉<span lang="en">Thin Film</span
+          ><svg
+            viewBox="0 0 32 18"
+            fill="none"
+            width="32"
+            height="18"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M0 9H30L22 1m8 8-8 8" /></svg></a
+        ><a href="slits.html"
+          ><b>03</b>二重スリット<span lang="en">Interference</span
+          ><svg
+            viewBox="0 0 32 18"
+            fill="none"
+            width="32"
+            height="18"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M0 9H30L22 1m8 8-8 8" /></svg></a
+        ><a href="aurora.html" aria-current="page"
+          ><b>04</b>極光<span lang="en">Aurora</span
+          ><svg
+            viewBox="0 0 32 18"
+            fill="none"
+            width="32"
+            height="18"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M0 9H30L22 1m8 8-8 8" /></svg></a
+        ><a href="transit.html"
+          ><b>05</b>系外惑星<span lang="en">Transit</span
+          ><svg
+            viewBox="0 0 32 18"
+            fill="none"
+            width="32"
+            height="18"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M0 9H30L22 1m8 8-8 8" /></svg></a
+        ><a href="lens.html"
+          ><b>06</b>重力レンズ<span lang="en">Einstein Ring</span
+          ><svg
+            viewBox="0 0 32 18"
+            fill="none"
+            width="32"
+            height="18"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M0 9H30L22 1m8 8-8 8" /></svg
+        ></a>
+      </nav>
+    </dialog>
+  </body>
+</html>
