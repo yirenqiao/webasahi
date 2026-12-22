@@ -6,7 +6,7 @@
 .set{--lap:0svh;--k:#ffe9c4;--min:"Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--kk:"Kaku","Hiragino Sans","Yu Gothic",sans-serif;position:relative;z-index:5;color:#fff8ea;background:none;padding-bottom:100svh;pointer-events:none}
 .set.set-live{pointer-events:auto}
 .set-stick{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}.set-stick>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.set-steps{position:relative;margin-top:-100svh;padding-top:calc(var(--lap) + 46svh);z-index:3}
+.set .set-steps{pointer-events:none}.set-steps{position:relative;margin-top:-100svh;padding-top:calc(var(--lap) + 46svh);z-index:3}
 .set-step{min-height:128svh;display:flex;align-items:center;padding:0 clamp(20px,6.2vw,120px);pointer-events:none}.set-step>div{width:min(27em,38vw);pointer-events:auto;position:relative}
 .set-step>div:before{content:"";position:absolute;inset:-70px -110px -70px -140px;z-index:-1;background:radial-gradient(closest-side,rgb(2 3 6/.82),rgb(2 3 6/.60) 50%,transparent);pointer-events:none}
 .set-step[data-pos=r]{justify-content:flex-end}.set-step[data-pos=c]{justify-content:center;text-align:center}.set-step[data-pos=c]>div{width:min(36em,80vw)}.set-step[data-pos=b]{align-items:flex-end;padding-bottom:15svh}.set-step[data-pos=t]{align-items:flex-start;padding-top:16svh}
