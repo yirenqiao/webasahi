@@ -212,17 +212,20 @@ c+=g*lit;c*=dim;c*=1.-.26*pow(length(v-.5)*1.28,2.6);c+=(h(gl_FragCoord.xy+t*3.)
       text(i, h, p); gauge(Math.min(LAST, i + p)); show(i === 0 ? smooth(p) : i === LAST ? 0 : n === LAST ? 1 - smooth(p) : 1);
     }
 
-    let last = performance.now(), dt = .016, raf = 0, seen = true, slow = .016, held = 0;
+    let last = performance.now(), dt = .016, raf = 0, seen = true, slow = .016, held = 0, raised = false;
     function frame(ms) {
       raf = 0; dt = Math.min(.05, Math.max(.001, (ms - last) / 1000)); last = ms; clock += dt; mouse.sx += (mouse.x - mouse.sx) * .05; mouse.sy += (mouse.y - mouse.sy) * .05;
       const goal = pos(); cur = Math.abs(goal - cur) > 3.2 ? goal : lerp(cur, goal, 1 - Math.exp(-dt * 5.2)); render(cur);
-      slow = lerp(slow, dt, .04); if (slow > .031 && quality > .5 && clock - held > 3 && clock > 5) { quality *= .84; held = clock; slow = .02; if (G) E.resize(Math.min(devicePixelRatio || 1, 1.5) * quality); } wake();
+      slow = lerp(slow, dt, .04); if (slow > .031 && quality > .5 && clock - held > 3 && clock > 5) { quality *= .84; held = clock; slow = .02; if (G) E.resize(Math.min(devicePixelRatio || 1, 1.5) * quality); }
+      else if (quality < 1 && !raised && slow < .0178 && clock - held > 7) { quality = Math.min(1, quality / .84); held = clock; if (quality === 1) raised = true; if (G) E.resize(Math.min(devicePixelRatio || 1, 1.5) * quality); } wake();
     }
     function wake() { if (!raf && seen && !document.hidden && !SHOT) raf = requestAnimationFrame(frame); }
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; last = performance.now(); wake(); }).observe(stage); document.addEventListener("visibilitychange", () => { last = performance.now(); wake(); });
     addEventListener("pointermove", (e) => { if (e.pointerType !== "touch") { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = e.clientY / innerHeight * 2 - 1; } }, { passive: true });
     addEventListener("hashchange", hash); let rw = innerWidth, rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { marks.forEach((m) => (m.w = m.h = 0)); if (Math.abs(innerWidth - rw) > 30 && G) { rw = innerWidth; G.tags.forEach((l) => l.el.remove()); G = null; } else if (G) E.resize(Math.min(devicePixelRatio || 1, 1.5) * quality); wake(); }, 180); });
     (window.requestIdleCallback || setTimeout)(() => Promise.resolve(document.fonts?.load('800 1px "Mincho"', "漏")));
+    /* 表題を読んでいるあいだに、描き方と金粉を先に用意しておく（途中で止まらないように） */
+    if (!SHOT) { const idle = window.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 900 }) : (f) => setTimeout(f, 60), names = [...new Set(L.filter(Boolean).map((l) => l.fx))]; const next = () => { const n = names.shift(); if (n) { getProg(n); setTimeout(() => idle(next), 40); } else document.fonts.load('800 1px "Mincho"', "漏").finally(() => idle(() => { const v = gold.style.visibility; goldReady(); if (!gold._o) gold.style.visibility = v || "hidden"; last = performance.now(); held = clock; })); }; setTimeout(() => idle(next), 500); }
     requestAnimationFrame(() => { hash(); wake(); });
     if (SHOT) window.__film = async (u, t = 6.2) => { clock = t; const { i } = at0(u); for (let k = 0; k < 60; k++) { [i, i + 1].forEach((j) => j <= LAST && need(j)); if ([i, i + 1].every((j) => j > LAST || !L[j] || texture(L[j].src).ok)) break; await new Promise((r) => setTimeout(r, 60)); } dt = 1; render(u); clock = t; render(u); return ids[i]; };
     window.__journey = { starts, HOLD, MOVE, total, ids, pos };
