@@ -186,6 +186,7 @@ void main(){vec2 u=vec2(.5);float d=.3+s.z*1.4,a=1.,z=Z*(.35+s.w*s.w*1.5);vec3 g
   const PF = `#version 300 es
 precision highp float;in vec4 c;in float k;out vec4 o;void main(){vec2 p=gl_PointCoord*2.-1.;float r=dot(p,p),a=k>.5?exp(-pow((p.x+p.y*.12)*16.,2.))*(1.-p.y*p.y)*.6:exp(-r*3.2)*.55+exp(-r*22.);if(r>1.&&k<.5)discard;o=vec4(c.rgb*a*c.a,0.);}`;
 
+  window.ALIVE = { HEAD, TAIL, FX, VS, PV, PF };
   const q = new URLSearchParams(location.search), FIX = q.has("alive") ? +q.get("alive") : null, calm = matchMedia("(prefers-reduced-motion: reduce)");
   if (calm.matches && FIX === null) return;
   const imgs = [...document.images].filter((i) => { const m = MAP[(i.getAttribute("src") || "").split("/").pop()]; return m && !i.closest("dialog,.rail,.strip,.next"); });

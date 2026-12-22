@@ -65,3 +65,4 @@ dl{display:grid;grid-template-columns:8em minmax(0,62ch);gap:18px 28px}dt{font:8
 @media (prefers-reduced-motion:reduce){.hint::after{animation:none}.bar,.hint{transition:none}}
 
 h3{text-wrap:balance}
+@media (max-width:520px){.bar nav a:last-child{display:none}.bar a{white-space:nowrap}}

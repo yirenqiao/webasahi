@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>光のゆくえ｜QIAO YIREN 作品集</title>
+<meta name="description" content="宇宙の果てから光の波まで、そしてまた宇宙へ。一粒の光を追って、大きさの階段を下り、上る一続きの物語です。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050506">
+<link rel="preload" href="../assets/fonts/mincho-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="journey.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<header class="bar"><a href="../index.html">QIAO YIREN 作品集</a><nav><a href="#map">旅の地図</a><a href="#credit">出典と制作</a></nav></header>
+<main>
+<div id="run">
+  <div id="stage">
+    <canvas id="view" aria-hidden="true"></canvas>
+    <canvas id="gold" aria-hidden="true"></canvas>
+    <div id="shade" aria-hidden="true"></div>
+    <svg id="lines" aria-hidden="true"></svg><div id="tags" aria-hidden="true"></div>
+    <p id="bridge" aria-hidden="true"></p>
+    <article class="st title" id="start" data-bridge="光の輪へ"><h1>光のゆくえ</h1><p>宇宙の果てから、いちばん小さな場所へ。<br>そして、また宇宙へ。一粒の光を追いかけます。</p><p class="cue">スクロールして進む</p></article>
+    <article class="st" id="galaxy" data-scale="44億光年" data-bridge="銀河の中の、一つの星へ" data-labels='[[0.905, 0.3, "背景の銀河の光<br>約44億2千万光年先"], [0.674, 0.6, "手前の銀河 NGC 6505<br>約5億9千万光年先"]]'><img class="still" data-src="../lumen/assets/6.webp" alt="" loading="lazy"><p class="scale">44億光年</p><h2>44億年前に出た光</h2><p class="body">遠い銀河から出た光が、手前の銀河の重力で曲がり、輪になって見えています。地球が生まれて間もないころに旅立った光が、いま届いています。</p><a class="more" href="../lumen/lens.html">宇宙に浮かぶ、光の輪。</a><p class="tag">イメージ</p></article>
+    <article class="st" id="sun" data-scale="1億5,000万km" data-bridge="星の前を、何かが横切る" data-labels='[[0.8, 0.52, "フレア<br>太陽の表面で起きる爆発"]]'><img class="still" data-src="../journey/media/sun.webp" alt="" loading="lazy"><p class="scale">1億5,000万km</p><h2>8分19秒前の太陽</h2><p class="body">銀河には、数えきれない恒星があります。太陽もその一つです。いま浴びている日の光は、約8分19秒前に太陽を出ました。</p><p class="tag">観測映像　NASA／SDO　2016年4月</p></article>
+    <article class="st" id="transit" data-scale="140万km" data-bridge="黒い丸の、正体へ" data-labels='[[0.624, 0.431, "横切る惑星"]]'><img class="still" data-src="../lumen/assets/5.webp" alt="" loading="lazy"><p class="scale">140万km</p><h2><span class="p">暗くなった分だけ、</span><span class="p">分かること</span></h2><p class="body">遠い星は、惑星が前を横切ると少しだけ暗くなります。半径が恒星の10分の1なら、暗くなるのは1％。その小さな変化が、見えない惑星を教えてくれます。</p><a class="more" href="../lumen/transit.html">星が陰ると、惑星が見える。</a><p class="tag">イメージ</p></article>
+    <article class="st" id="night" data-scale="1万2,700km" data-bridge="日本の南の海へ" data-labels='[[0.6516, 0.375, "日本"], [0.62, 0.196, "オーロラ"]]'><img class="still" data-src="../journey/media/earth-night.webp" alt="" loading="lazy"><p class="scale">1万2,700km</p><h2>光の地図</h2><p class="body">夜の地球では、人のいる場所が光ります。沿岸の都市も、川沿いの町も、明かりの形で見分けられます。</p><a class="more" href="../lumen/aurora.html">夜空に降りる、光の幕。</a><p class="tag">NASAの衛星画像をもとに作成</p></article>
+    <article class="st" id="storm" data-scale="1,000km" data-bridge="雲の下の、海へ" data-labels='[[0.71, 0.4, "台風の目"]]'><img class="still" data-src="../scope/assets/storm.webp" alt="" loading="lazy"><p class="scale">1,000km</p><h2>雲の目をくぐる</h2><p class="body">台風の進む先は、一本の線では決まりません。50通り以上の未来を一度に計算し、広がりごと伝えるAIの予報も生まれています。</p><a class="more" href="../scope/storm.html">台風の進路は、一本じゃない。</a><p class="tag">イメージ</p></article>
+    <article class="st" id="tide" data-scale="数十m" data-bridge="光の届かない、深さへ" data-labels='[[0.62, 0.36, "揺れた場所が光る"]]'><img class="still" data-src="../lumen/assets/1.webp" alt="" loading="lazy"><p class="scale">数十m</p><h2><span class="p">波が、</span><span class="p">自分で光る</span></h2><p class="body">青い光を出しているのは、小さな生き物です。波に揺らされると、細胞の中の化学反応が光を生みます。光は、空から降ってくるだけではありません。</p><a class="more" href="../lumen/tide.html">波はなぜ、青く光る。</a><p class="tag">イメージ</p></article>
+    <article class="st" id="whale" data-scale="16m" data-bridge="海の目から、街の目へ" data-labels='[[0.3, 0.42, "音を出す頭部"], [0.685, 0.475, "目"]]'><img class="still" data-src="../scope/assets/coda.webp" alt="" loading="lazy"><p class="scale">16m</p><h2><span class="p">光が消えたら、</span><span class="p">音で話す</span></h2><p class="body">深い海に光は届きません。マッコウクジラは、短い音の列で仲間とやり取りします。調べた8,719の列には、組み合わせのきまりがありました。</p><a class="more" href="../scope/coda.html">クジラは、何を話す？</a><p class="tag">イメージ</p></article>
+    <article class="st" id="train" data-scale="1m" data-bridge="その人の、目の中へ" data-labels='[[0.588, 0.303, "光の入り口"]]'><img class="still" data-src="../privacy/assets/hero0.webp" alt="" loading="lazy"><p class="scale">1m</p><h2>夜の電車で</h2><p class="body">街の明かり、信号、窓に映る画面。いくつもの光が、一人の目に入ります。</p><a class="more" href="../privacy/index.html">個人情報のゆくえ</a><p class="tag">イメージ</p></article>
+    <article class="st" id="eye" data-scale="1cm" data-bridge="瞳の奥、光そのものへ" data-labels='[[0.697, 0.457, "瞳孔"], [0.83, 0.62, "虹彩"]]'><img class="still" data-src="../lumen/assets/0.webp" alt="" loading="lazy"><p class="scale">1cm</p><h2>光の通り道</h2><p class="body">まん中の黒い穴が、瞳孔です。明るさに合わせて開いたり閉じたりして、入る光の量を変えます。宇宙から来た光も、ここを通ります。</p><a class="more" href="../lumen/index.html">光をめぐる、六つの物語</a><p class="tag">イメージ</p></article>
+    <article class="st" id="wave" data-scale="0.0006mm" data-bridge="波よりも、薄い膜へ" data-labels='[]'><img class="still" data-src="../lumen/assets/3.webp" alt="" loading="lazy"><p class="scale">0.0006mm</p><h2><span class="p">光は、</span><span class="p">波</span></h2><p class="body">赤っぽい光の波の長さは、約0.0006ミリ。二つの波が重なると、強め合う場所と、打ち消し合って暗くなる場所ができます。</p><a class="more" href="../lumen/slits.html">光と光が、闇をつくる。</a><p class="tag">図　計算で描いた波の重なり</p></article>
+    <article class="st" id="film" data-scale="0.0001mm" data-bridge="光が、信号に変わる" data-labels='[[0.8, 0.3, "膜の厚さで、色が変わる"]]'><img class="still" data-src="../lumen/assets/2.webp" alt="" loading="lazy"><p class="scale">0.0001mm</p><h2><span class="p">ここが、</span><span class="p">いちばん小さな場所</span></h2><p class="body">厚さ約122ナノメートルの膜は、波の長さより薄いのに、光の色を変えます。光は、これ以上分けられない粒でもあります。その一粒に、人が気づけることを示した実験もあります。</p><a class="more" href="../lumen/film.html">色のない膜に、虹が浮かぶ。</a><p class="tag">イメージ</p></article>
+    <article class="st" id="fly" data-scale="1mm" data-bridge="その信号が、見ているもの" data-labels='[[0.586, 0.3, "複眼"]]'><img class="still" data-src="../scope/assets/fly.webp" alt="" loading="lazy"><p class="scale">1mm</p><h2><span class="p">光は、</span><span class="p">信号に変わる</span></h2><p class="body">ここから、来た道を大きいほうへ戻ります。目に入った光は、神経の信号になります。小さなハエの脳にも、139,255個の神経細胞の配線があります。</p><a class="more" href="../scope/fly.html">小さな脳の、巨大な地図。</a><p class="tag">イメージ</p></article>
+    <article class="st" id="phone" data-scale="15cm" data-bridge="名前を、渡したのはいつ" data-labels='[[0.7, 0.5, "届いた通知"]]'><img class="still" data-src="../privacy/assets/hero2.webp" alt="" loading="lazy"><p class="scale">15cm</p><h2><span class="p">画面の光が、</span><span class="p">名前を呼ぶ</span></h2><p class="body">「あなたの情報が流出しました」。自分の名前が書かれていても、本物とは限りません。リンクは押さず、いつものアプリを開いて確かめます。</p><a class="more" href="../privacy/verify-notice.html">その通知、信じますか</a><p class="tag">イメージ</p></article>
+    <article class="st" id="form" data-scale="30cm" data-bridge="それを、見られる人は" data-labels='[[0.735, 0.5, "入力した情報"]]'><img class="still" data-src="../privacy/assets/hero3.webp" alt="" loading="lazy"><p class="scale">30cm</p><h2><span class="p">渡したのは、</span><span class="p">いくつ</span></h2><p class="body">動画のリンクを受け取るだけなら、必要なのはメールアドレス一つ。でも、申込欄は六つありました。</p><a class="more" href="../privacy/data-collection.html">その入力欄、必要ですか</a><p class="tag">イメージ　架空の例</p></article>
+    <article class="st" id="gate" data-scale="1m" data-bridge="画面の外でも" data-labels='[[0.815, 0.74, "入館証"], [0.905, 0.925, "読み取り機"]]'><img class="still" data-src="../privacy/assets/hero4.webp" alt="" loading="lazy"><p class="scale">1m</p><h2><span class="p">見られるのは、</span><span class="p">だれ</span></h2><p class="body">担当が替わったのは13時。前の人の権限が消えたのは、13時4分でした。予定と記録がずれた四分間、情報は開いたままです。</p><a class="more" href="../privacy/access-timeline.html">権限はいつ消えたのか</a><p class="tag">イメージ　架空の例</p></article>
+    <article class="st" id="desk" data-scale="3m" data-bridge="一人から、大勢へ" data-labels='[[0.6, 0.66, "渡した封筒"]]'><img class="still" data-src="../privacy/assets/hero1.webp" alt="" loading="lazy"><p class="scale">3m</p><h2><span class="p">紙からも、</span><span class="p">こぼれる</span></h2><p class="body">2025年度、紙だけの漏えいなどの報告は10,263件。事業者から直接届いた報告の、約4分の3です。</p><a class="more" href="../privacy/paper-balance.html">一枚の書類が手を離れて</a><p class="tag">イメージ</p></article>
+    <article class="st" id="cross" data-scale="100m" data-bridge="集めた情報は、海も越える" data-labels='[[0.735, 0.385, "一人"]]'><img class="still" data-src="../privacy/assets/hero5.webp" alt="" loading="lazy"><p class="scale">100m</p><h2>「1件」の向こう側</h2><p class="body">報告の「1件」に、千人を超える人が含まれることもあります。2025年度は、事業者からの報告だけで863件ありました。</p><a class="more" href="../privacy/impact-size.html">「1件」の向こう側</a><p class="tag">イメージ</p></article>
+    <article class="st" id="cable" data-scale="数千km" data-bridge="その光の、一粒" data-labels='[]'><img class="still" data-src="../journey/media/stars.webp" alt="" loading="lazy"><p class="scale">数千km</p><h2><span class="p">海の底を、</span><span class="p">光が走る</span></h2><p class="body">日本の国際通信の約99％は、海底ケーブルを通ります。その中を走るのも、光です。写真も、メッセージも、名前も、光の点滅になって運ばれます。</p><p class="tag">図</p></article>
+    <article class="st" id="grain" data-scale="千人" data-bridge="一粒ずつ、集めると" data-labels='[]'><img class="still" data-src="../journey/media/stars.webp" alt="" loading="lazy"><p class="scale">千人</p><h2><span class="p">一粒が、</span><span class="p">千人分</span></h2><p class="body">ここからは、金粉の一粒を千人分として数えます。公表された、個人情報の漏えい・紛失です。</p><p class="tag">図</p></article>
+    <article class="st" id="leak" data-scale="2億1,313万人" data-bridge="年ごとに、分けると" data-labels='[]'><img class="still" data-src="../leak/stills/0.webp" alt="" loading="lazy"><p class="scale">2億1,313万人</p><h2><span class="p">漏れた、</span><span class="p">二億人分。</span></h2><p class="body">2012年から2025年までに、上場企業とその子会社が公表した事故は1,634件。可能性があるものも含めて、延べ2億1,313万人分です。</p><a class="more" href="../leak/index.html">漏れた、二億人分。</a><p class="tag">図　東京商工リサーチの調査から</p></article>
+    <article class="st" id="years" data-scale="14年" data-bridge="粒は、空へ" data-labels='[]'><img class="still" data-src="../leak/stills/1.webp" alt="" loading="lazy"><p class="scale">14年</p><h2><span class="p">一年で、</span><span class="p">四千万人分</span></h2><p class="body">2023年は4,090万人分。前の年の約7倍でした。数百万人規模の事故が一つ起きるだけで、一年の景色が変わります。</p><a class="more" href="../leak/index.html">データと出典を見る</a><p class="tag">図　面積が人数を表す</p></article>
+    <article class="st" id="aurora" data-scale="数百km" data-bridge="空の、さらに上へ" data-labels='[[0.62, 0.3, "酸素が出す緑の光"]]'><img class="still" data-src="../lumen/assets/4.webp" alt="" loading="lazy"><p class="scale">数百km</p><h2><span class="p">光は、</span><span class="p">空へ帰る</span></h2><p class="body">光は、記録にも、合図にも、景色にもなります。夜空の緑は、上空およそ100〜200kmで酸素が出す光です。</p><a class="more" href="../lumen/aurora.html">夜空に降りる、光の幕。</a><p class="tag">イメージ</p></article>
+    <article class="st" id="earth" data-scale="1万2,700km" data-bridge="もう一度、遠くへ" data-labels='[]'><img class="still" data-src="../journey/media/earth.webp" alt="" loading="lazy"><p class="scale">1万2,700km</p><h2>一回りするあいだに</h2><p class="body">地球が一回りする一日に、個人情報保護委員会が処理する漏えいなどの報告は、およそ66件。約22分に一件の割合です。</p><a class="more" href="../scope/index.html">科学とAIの最前線</a><p class="tag">NASAの映像　衛星データと計算で再現</p></article>
+    <article class="st" id="hole" data-scale="5,500万光年" data-bridge="そして、もとの光へ" data-labels='[[0.669, 0.48, "光が出てこられない場所"]]'><img class="still" data-src="../scope/assets/shadow.webp" alt="" loading="lazy"><p class="scale">5,500万光年</p><h2><span class="p">見えないものを、</span><span class="p">光で写す</span></h2><p class="body">ブラックホールは、光も出てこられない場所です。それでも、まわりの光を世界中の望遠鏡で集めると、形が見えてきました。数字を集めて、見えない出来事の形を描くことも、少し似ています。</p><a class="more" href="../scope/shadow.html">見えない穴を、どう写す。</a><p class="tag">イメージ</p><figure class="inset"><video src="media/blackhole.mp4" poster="media/blackhole.webp" muted loop playsinline preload="none"></video><figcaption>NASAによる計算の映像。横から上へ、見る角度が変わる</figcaption></figure></article>
+    <article class="st" id="return" data-scale="44億光年" data-bridge="" data-labels='[]'><img class="still" data-src="../lumen/assets/6.webp" alt="" loading="lazy"><p class="scale">44億光年</p><h2><span class="p">旅のはじまりに、</span><span class="p">戻ってきた</span></h2><p class="body">同じ光の輪です。大きな宇宙と、一人の目と、二億粒の数字は、同じ光でつながっていました。</p><p class="tag">イメージ</p></article>
+    <article class="st fin" id="end"><h2>この画面の光も、いま、<br>あなたの目に届きました。</h2><p><a class="btn" href="#map">旅の地図を見る</a></p></article>
+    <nav id="depth" aria-label="大きさの目盛り"></nav>
+  </div>
+</div>
+<section id="map"><h2>旅の地図</h2><p>立ち寄った場所を、大きい順に並べました。どこからでも読めます。</p><div class="cols"><section><h3>宇宙</h3><ul><li><a href="../lumen/lens.html">宇宙に浮かぶ、光の輪。</a></li><li><a href="../scope/shadow.html">見えない穴を、どう写す。</a></li><li><a href="../lumen/transit.html">星が陰ると、惑星が見える。</a></li></ul></section>
+<section><h3>地球</h3><ul><li><a href="../lumen/aurora.html">夜空に降りる、光の幕。</a></li><li><a href="../scope/storm.html">台風の進路は、一本じゃない。</a></li><li><a href="../leak/index.html">漏れた、二億人分。</a></li></ul></section>
+<section><h3>海と街</h3><ul><li><a href="../lumen/tide.html">波はなぜ、青く光る。</a></li><li><a href="../scope/coda.html">クジラは、何を話す？</a></li><li><a href="../scope/splat.html">写真の中を、歩けるか。</a></li><li><a href="../privacy/impact-size.html">「1件」の向こう側</a></li></ul></section>
+<section><h3>手もと</h3><ul><li><a href="../privacy/paper-balance.html">一枚の書類が手を離れて</a></li><li><a href="../privacy/access-timeline.html">権限はいつ消えたのか</a></li><li><a href="../privacy/data-collection.html">その入力欄、必要ですか</a></li><li><a href="../privacy/verify-notice.html">その通知、信じますか</a></li><li><a href="../scope/math.html">その一本を、どう見つける？</a></li></ul></section>
+<section><h3>目の奥</h3><ul><li><a href="../scope/fly.html">小さな脳の、巨大な地図。</a></li><li><a href="../lumen/slits.html">光と光が、闇をつくる。</a></li><li><a href="../lumen/film.html">色のない膜に、虹が浮かぶ。</a></li></ul></section></div></section>
+<section id="credit"><h2>出典と制作</h2>
+<ul>
+<li>映像と画像：NASA。太陽は Solar Dynamics Observatory（2016年4月17日のフレア）、地球とブラックホールは Goddard Space Flight Center Scientific Visualization Studio（ブラックホールの計算：Jeremy Schnittman）、夜の地球は NASA Earth Observatory の衛星画像、星図は Deep Star Maps 2020。いずれも長さと大きさを編集しました。NASA がこの作品を推奨するものではありません。</li>
+<li>海底ケーブルの割合：<a href="https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r05/html/nd132130.html">総務省　令和5年版 情報通信白書</a></li>
+<li>ブラックホールまでの距離：<a href="https://www.eso.org/public/news/eso1907/">ヨーロッパ南天天文台（ESO）　2019年4月の発表</a></li>
+<li>一粒の光に気づく実験：<a href="https://doi.org/10.1038/ncomms12172">Tinsley ほか（2016）Nature Communications</a></li>
+<li>そのほかの数字の出典は、それぞれの作品のページに載せています。</li>
+<li>「イメージ」と書いた画像は、生成AIで作りました。「図」は、画面の中で計算して描いています。</li>
+</ul>
+<p>企画、テーマ、構成：QIAO YIREN。制作に生成AIを使用しています。個人制作の作品です。</p>
+<p><a class="btn" href="../index.html">作品集へ戻る</a></p></section>
+</main>
+<script src="../assets/js/alive.js"></script>
+<script src="../assets/js/grain.js"></script>
+<script src="../leak/data.js"></script>
+<script src="../leak/shapes.js"></script>
+<script src="journey.js"></script>
+</body>
+</html>
