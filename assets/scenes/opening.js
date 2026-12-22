@@ -1,7 +1,7 @@
 /* 作品集の表紙：同じ光の粒が、神経細胞、台風のいた場所、クジラの声、漏れた個人情報、そして名前に変わる。
    粒の数 68,290 は、台風の経路データの点の総数。クジラの場面では、記録された音の数 45,843 粒だけを使う。 */
 SET.define("opening", {
-  post: { bloom: .8, th: .42, vg: .38, side: 1 }, dpr: 1.6,
+  post: { bloom: .8, th: .42, vg: .38, side: 1 }, dpr: 1.6, warm: false,
   async init(S) {
     const { gl } = S, buf = await S.bin("open.bin"), all = buf.byteLength / 18, step = S.phone ? 2 : 1, N = S.N = Math.floor(all / step), dv = new DataView(buf), A = new Float32Array(N * 12), R = S.rng(9), W = 45843 / step;
     for (let i = 0; i < N; i++) { const o = i * step * 18, f = (k) => dv.getInt16(o + k, true) / 32767; A.set([f(0) * 1.62, f(2) * 1.62, f(4) * 1.62, dv.getUint8(o + 11), dv.getUint16(o + 6, true) / 100, dv.getInt16(o + 8, true) / 100, dv.getUint8(o + 10) / 255, i < W ? 1 : 0, f(12) * 1.2, f(14) * 1.2, f(16) * 1.2, R()], i * 12); }
@@ -34,7 +34,7 @@ if(mir>.5)p.y=2.*fl-p.y;vec4 P=VP*vec4(p,1.);gl_Position=P;float L=(sz>1.1?.62:1
   },
   frame(S) {
     const { gl, ss, mix, clamp } = S, ph = S.phone, T = S.still ? 99 : S.t - S.t0, D = 2.75, T0 = .7, i = T < T0 ? 0 : Math.min(5, 1 + Math.floor((T - T0) / D)), a = Math.max(0, i - 1), mx = i ? clamp((T - T0 - (i - 1) * D) / (i === 5 ? 2.1 : 1.25)) : 0, e = mx * mx * (3 - 2 * mx), ex = ss(.05, .56, S.P);
-    if (S.ph0 !== i) { S.ph0 = i; S.op.dataset.ph = i; if (i > 0 && i < 5) { S.wd.textContent = S.tx[i][0]; S.sb.textContent = S.tx[i][1]; S.wd.style.animation = S.sb.style.animation = "none"; S.wd.offsetWidth; S.wd.style.animation = S.sb.style.animation = ""; } if (i === 5) try { sessionStorage.setItem("opened", 1); } catch {} }
+    if (S.ph0 !== i) { S.ph0 = i; S.op.dataset.ph = i; if (i === 0) S.wd.textContent = S.sb.textContent = ""; if (i > 0 && i < 5) { S.wd.textContent = S.tx[i][0]; S.sb.textContent = S.tx[i][1]; S.wd.style.animation = S.sb.style.animation = "none"; S.wd.offsetWidth; S.wd.style.animation = S.sb.style.animation = ""; } if (i === 5) try { sessionStorage.setItem("opened", 1); } catch {} }
     S.op.style.opacity = 1 - ss(.03, .20, S.P); S.op.style.visibility = S.P > .25 ? "hidden" : "";
     const sh = ph ? [[0, .10], [0, .24], [0, .26], [0, .22], [0, .20], [0, .30]] : [[.0, .06], [.30, .06], [.26, .02], [.28, .08], [.32, .10], [0, .20]], s = [0, 1].map((k) => mix(mix(sh[a][k], sh[i][k], e), k ? .0 : 0, ex)), Dz = ph ? [4, 6.4, 7.4, 6.0, 4, 4] : [4, 4.3, 4.4, 4.0, 4, 4], z = mix(mix(Dz[a], Dz[i], e), 4, ex), yaw = (i === 5 ? mix(.12, .02, e) : .12) * Math.sin(S.t * .3) + S.m.x * mix(.22, .10, i === 5 ? e : 0);
     S.cam([Math.sin(yaw) * z, S.m.y * .16 + .05, Math.cos(yaw) * z], [0, 0, 0], 38, [0, 1, 0], .05, 60, s); S.clear(); S.depth(false, false); S.blend(null); S.at0 = [.5 + s[0] / 2, .5 - s[1] / 2];
