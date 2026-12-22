@@ -1,0 +1,36 @@
+@font-face{font-family:"Mincho";src:url(fonts/mincho-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Mincho";src:url(fonts/mincho-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Kaku";src:url(fonts/kaku-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Kaku";src:url(fonts/kaku-700.woff2) format("woff2");font-weight:700;font-display:swap}
+/* 舞台：--lap は、前の写真と重なりながら開く長さ */
+.set{--lap:0svh;--k:#ffe9c4;--min:"Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--kk:"Kaku","Hiragino Sans","Yu Gothic",sans-serif;position:relative;z-index:5;color:#fff8ea;background:none;padding-bottom:100svh;pointer-events:none}
+.set.set-live{pointer-events:auto}
+.set-stick{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}.set-stick>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.set-steps{position:relative;margin-top:-100svh;padding-top:calc(var(--lap) + 46svh);z-index:3}
+.set-step{min-height:128svh;display:flex;align-items:center;padding:0 clamp(20px,6.2vw,120px);pointer-events:none}.set-step>div{width:min(27em,38vw);pointer-events:auto;position:relative}
+.set-step>div:before{content:"";position:absolute;inset:-70px -110px -70px -140px;z-index:-1;background:radial-gradient(closest-side,rgb(2 3 6/.82),rgb(2 3 6/.60) 50%,transparent);pointer-events:none}
+.set-step[data-pos=r]{justify-content:flex-end}.set-step[data-pos=c]{justify-content:center;text-align:center}.set-step[data-pos=c]>div{width:min(36em,80vw)}.set-step[data-pos=b]{align-items:flex-end;padding-bottom:15svh}.set-step[data-pos=t]{align-items:flex-start;padding-top:16svh}
+.set-step h2,.set-step h3{font:800 clamp(26px,2.9vw,46px)/1.45 var(--min)!important;letter-spacing:.02em;margin:0 0 .5em!important;color:inherit;text-wrap:balance;word-break:auto-phrase;text-shadow:0 2px 20px #000a}
+.set-step p{font:500 clamp(16px,1.22vw,19px)/2 var(--min)!important;margin:0 0 .7em!important;color:inherit;text-wrap:pretty;max-width:none!important;width:auto!important;text-shadow:0 1px 12px #000c;letter-spacing:0}
+.set-step .big{font:800 clamp(46px,6.2vw,104px)/1.05 var(--min)!important;color:var(--k);margin:0 0 .16em!important;letter-spacing:0;font-variant-numeric:tabular-nums}.set-step .big small{display:inline!important;font-family:inherit!important;font-size:.36em;margin-left:.2em;letter-spacing:.02em}
+.set-step p.src{font:400 13px/1.7 var(--kk)!important;opacity:.78}.set-step a{color:var(--k);text-underline-offset:.28em}
+.set-step button,.set-hud button{font:700 15px/1 var(--kk);color:#120c04;background:var(--k);border:0;padding:15px 20px;border-radius:2px;cursor:pointer;pointer-events:auto;letter-spacing:.02em}.set-step button:hover,.set-hud button:hover{background:#fff}.set-step button:focus-visible,.set-hud button:focus-visible{outline:3px solid #9fe0d8;outline-offset:3px}.set-step button[aria-pressed=true]{background:#fff}
+.set-labs,.set-hud{position:absolute;inset:0;pointer-events:none;z-index:2}
+.set-lab{position:absolute;left:0;top:0;font:700 14px/1.5 var(--kk);white-space:nowrap;text-shadow:0 0 8px #000,0 0 3px #000;margin:-.7em 0 0 12px;will-change:transform,opacity}.set-lab.mid{margin-left:0}.set-lab.mid>*,.set-lab.mid{text-align:center}.set-lab.mid>i{display:block;transform:translateX(-50%);font-style:normal!important;letter-spacing:0}.set-lab b{font:800 26px/1.2 var(--min);color:var(--k);display:block}.set-lab small{font-weight:400;font-size:13px;display:block}
+.set-meter{position:absolute;right:clamp(16px,3vw,48px);bottom:clamp(16px,5svh,52px);text-align:right;font:400 14px/1.6 var(--kk);text-shadow:0 0 10px #000,0 0 3px #000;transition:opacity .4s}.set-meter b{display:block;font:800 clamp(34px,4.4vw,72px)/1.1 var(--min);color:var(--k);font-variant-numeric:tabular-nums}
+.set-note{position:absolute;left:clamp(20px,6.2vw,120px);bottom:18px;font:400 12.5px/1.6 var(--kk);opacity:.7;text-shadow:0 0 6px #000}
+/* 前の写真は、開き終わるまで止めておく */
+.motion .opening:has(+.set){height:256svh}.motion .opening+.set{--lap:80svh;margin-top:-180svh}.motion .opening+.set .set-stick{visibility:hidden}
+.move .reel:has(+.set){height:330svh}.move .reel+.set{--lap:80svh;margin-top:-180svh}.move .reel+.set .set-stick{visibility:hidden}
+/* 次の文章は、紙のように舞台の上へ重なる */
+.set+*{position:relative;z-index:6;margin-top:-100svh!important;box-shadow:0 -30px 80px rgb(0 0 0/.55)}
+.set-anchor{position:absolute;top:calc(var(--lap) + 60svh);left:0;width:1px;height:1px}
+/* WebGL2 が使えないときは、文章だけを順に読む */
+.set-flat{background:#07090d;padding-bottom:40px;margin-top:0!important}.set-flat .set-stick{display:none}.set-flat .set-steps{margin:0;padding-top:40px}.set-flat .set-step{min-height:0;padding-block:34px}.set-flat+*{margin-top:0!important}
+@media (max-width:760px){.set-step{align-items:flex-end;padding:0 20px 7svh}.set-step>div{width:100%!important}.set-step[data-pos=b],.set-step[data-pos=t]{align-items:flex-end;padding:0 20px 7svh}.set-step>div:before{inset:-60px -20px -8svh;background:linear-gradient(0deg,rgb(2 3 6/.9),rgb(2 3 6/.7) 62%,transparent)}.set-step p{line-height:1.85!important}.set-meter{bottom:auto;top:70px;right:16px}.set-note{display:none}.set-lab{font-size:13px}.set-lab b{font-size:20px}}
+/* ページの切り替え：次の話の写真が、そのまま表紙になる */
+@view-transition{navigation:auto}
+.opening>.cover,.opening>.stage,.reel>.stage{view-transition-name:cover}
+::view-transition-group(cover){animation-duration:.85s;animation-timing-function:cubic-bezier(.6,.02,.16,1)}::view-transition-old(cover),::view-transition-new(cover){height:100%;width:100%;object-fit:cover;overflow:clip;animation-duration:.6s}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.6s}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}

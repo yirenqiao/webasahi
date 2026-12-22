@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="assets/light.css" />
     <script defer src="assets/aurora.js"></script>
     <script defer src="assets/optics.js"></script>
+    <link rel="stylesheet" href="../assets/set.css" />
   </head>
   <body id="top" class="aurora">
     <a class="skip" href="#read">本文へ</a>
@@ -138,6 +139,18 @@
           </div>
         </div>
       </section>
+      <!--set--><section class="set" data-scene="aurora" aria-label="オーロラの物語">
+        <span class="set-anchor" id="scene" tabindex="-1"></span>
+        <div class="set-stick"><canvas aria-hidden="true"></canvas><div class="set-labs" aria-hidden="true"></div><div class="set-hud"></div></div>
+        <div class="set-steps">
+          <div class="set-step" data-pos="l"><div><h2>空から、<br>幕が降りてくる</h2><p>凍った湖のほとりから、北の空を見上げます。緑の光が、風のない夜にゆれています。では、この光は、どこにあるのでしょう。</p></div></div>
+          <div class="set-step" data-pos="l"><div><p class='big'>100<small>km</small></p><h3>幕のすそに、並ぶ</h3><p>飛行機の飛ぶ高さの、およそ10倍。ここが光の下のはしです。いちばん下のピンクは窒素、その上の緑は酸素が出す光。空気の種類と高さが、色を分けています。</p></div></div>
+          <div class="set-step" data-pos="l"><div><p class='big'>200<small>km〜</small></p><h3>上のほうは、赤い</h3><p>さらにのぼると、同じ酸素が赤く光ります。空気がとても薄いので、光るまでに時間のかかる赤い光も、じゃまされずに出てくるのです。</p></div></div>
+          <div class="set-step" data-pos="l"><div><h2>離れて見ると、<br>輪だった</h2><p>地上では一枚の幕に見えた光が、宇宙から見ると、北極を囲む大きな輪になっています。私たちが見上げていたのは、この輪の、ほんの一部でした。</p></div></div>
+          <div class="set-step" data-pos="l"><div><h2>始まりは、太陽</h2><p>太陽からは、電気を帯びた小さな粒がいつも吹き出しています。地球の磁石の力が、その多くを受け流します。けれど一部は、磁石の線に沿って極の近くへ落ち、空気にぶつかって光らせます。</p></div></div>
+          <div class="set-step" data-pos="l"><div><h2>そして、<br>いまの空</h2><p>この輪の濃さは、アメリカ海洋大気庁（NOAA）が出している最新の予測です。ページを開くたびに読みこみ直します。</p><p>いまも、どこかの夜空で、この光がゆれています。</p></div></div>
+        </div>
+      </section><!--/set-->
       <article id="read" tabindex="-1">
         <div class="reading">
           <aside>
@@ -318,7 +331,9 @@
               </p>
             </details>
             <section id="source">
-              <h3>出典と制作</h3>
+              <h3>出典と制作</h3><!--ss-->
+            <a href="https://www.swpc.noaa.gov/products/aurora-30-minute-forecast">NOAA 宇宙天気予報センター｜Aurora - 30 Minute Forecast（OVATION） ↗</a>
+            <a href="https://earthobservatory.nasa.gov/features/NightLights">画像：夜の地球は NASA Earth Observatory ↗</a><!--/ss-->
               <a href="https://science.nasa.gov/sun/auroras/"
                 >NASA Science｜Auroras, The Colors of Auroras ↗</a
               ><a href="https://www.spaceweather.gov/phenomena/aurora">NOAA 宇宙天気予報センター｜Aurora ↗</a>
@@ -543,5 +558,6 @@
       </nav>
     </dialog>
     <script src="../assets/js/alive.js" defer></script>
+    <script src="../assets/js/set.js" defer></script>
   </body>
 </html>

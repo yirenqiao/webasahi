@@ -11,6 +11,7 @@
     <meta name="author" content="QIAO YIREN" />
     <link rel="stylesheet" href="assets/news.css" />
     <script src="assets/story.js" defer></script>
+    <link rel="stylesheet" href="../assets/set.css" />
   </head>
   <body class="p2" id="top">
     <a class="skip" href="#read">本文へ移動</a>
@@ -95,7 +96,7 @@
             <p class="question">
               「あなたの情報が流出しました」。自分の名前が書かれていたら、本物だと言えるだろうか。
             </p>
-            <a class="start" href="#read"
+            <a class="start" href="#scene"
               ><span
                 ><svg
                   class="arr"
@@ -106,7 +107,7 @@
                   aria-hidden="true"
                 >
                   <path d="M0 9H30M22 1l8 8-8 8" /></svg></span
-              >通知を確かめる</a
+              >物語をはじめる</a
             >
           </div>
           <div class="cue">
@@ -116,6 +117,17 @@
           ><span class="credit">イメージ</span>
         </div>
       </section>
+      <!--set--><section class="set" data-scene="notice" aria-label="通知の中身の物語">
+        <span class="set-anchor" id="scene" tabindex="-1"></span>
+        <div class="set-stick"><canvas aria-hidden="true"></canvas><div class="set-labs" aria-hidden="true"></div><div class="set-hud"></div></div>
+        <div class="set-steps">
+          <div class="set-step" data-pos="l"><div><h2>名前が、<br>書いてある</h2><p>「佐藤 花 様」。自分あての、きちんとした文章です。文面だけを見て、おかしいと言い切れる所はありません。</p></div></div>
+          <div class="set-step" data-pos="l"><div><h2>一枚ずつ、<br>はがしてみる</h2><p>メールの差出人の名前は、送る人が自由に書けます。その下に隠れているのが、本当の送り元です。</p><p>それも、実在の会社のものに見せかけられることがあります。名前が合っていても、証拠にはなりません。</p></div></div>
+          <div class="set-step" data-pos="l"><div><h2>文字と行き先は、<br>別のもの</h2><p>「本人確認に進む」という文字の下に、行き先があります。左から読むと、見慣れた名前が目に入る。けれど本当の持ち主を示すのは、最初の「/」のすぐ手前、右はしの部分です。</p></div></div>
+          <div class="set-step" data-pos="l"><div><p class='big'>245<small>万件</small></p><h3>一年に、これだけ届いた</h3><p>2025年に、フィッシング対策協議会へ寄せられた報告は2,454,297件。前の年の約1.43倍で、過去最多でした。流れている札は、一枚が100件分です。</p></div></div>
+          <div class="set-step" data-pos="l"><div><h2>急がせる言葉が、<br>合図になる</h2><p>「停止を防ぐため」「本日中に」。考える時間を奪う言葉が出てきたら、いったん閉じます。</p><p>確かめるときは、メールのリンクを使わず、いつものアプリか、自分で登録したページから。次は、自分ならどうするかを選んでみてください。</p></div></div>
+        </div>
+      </section><!--/set-->
       <section tabindex="-1" id="read" class="night">
         <div class="wide quiz">
           <div>
@@ -181,7 +193,8 @@
         </p>
       </section>
       <section tabindex="-1" class="sources narrow" id="sources">
-        <h2>出典・制作</h2>
+        <h2>出典・制作</h2><!--ss-->
+            <a href="https://scan.netsecurity.ne.jp/article/2026/06/11/55466.html">フィッシング対策協議会「フィッシングレポート2026」（ScanNetSecurity の記事で確認） ↗</a><!--/ss-->
         <a href="https://www.ipa.go.jp/security/anshin/attention/2026/mgdayori20261026.html"
           >情報処理推進機構（IPA）｜自分の個人情報等が漏えいした際の「対処」と「日頃の対策」 ↗</a
         >
@@ -270,5 +283,6 @@
       <a class="totop" href="#top" aria-label="ページの先頭へ">↑</a>
     </footer>
     <script src="../assets/js/alive.js" defer></script>
+    <script src="../assets/js/set.js" defer></script>
   </body>
 </html>

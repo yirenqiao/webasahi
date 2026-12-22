@@ -8,6 +8,7 @@
     <meta name="author" content="QIAO YIREN" />
     <link rel="stylesheet" href="assets/news.css" />
     <script src="assets/story.js" defer></script>
+    <link rel="stylesheet" href="../assets/set.css" />
   </head>
   <body class="p3" id="top">
     <a class="skip" href="#read">本文へ移動</a>
@@ -97,7 +98,7 @@
             <div class="rubric">第3話　申込フォーム　／　架空の講座</div>
             <h1>その入力欄、<br />必要ですか</h1>
             <p class="question">無料講座の視聴リンクを受け取るのに、住所や生年月日まで必要だろうか。</p>
-            <a class="start" href="#read"
+            <a class="start" href="#scene"
               ><span
                 ><svg
                   class="arr"
@@ -108,7 +109,7 @@
                   aria-hidden="true"
                 >
                   <path d="M0 9H30M22 1l8 8-8 8" /></svg></span
-              >申込欄を選ぶ</a
+              >物語をはじめる</a
             >
           </div>
           <div class="cue">
@@ -118,6 +119,18 @@
           ><span class="credit">イメージ</span>
         </div>
       </section>
+      <!--set--><section class="set" data-scene="town" aria-label="一万人の町の物語">
+        <span class="set-anchor" id="scene" tabindex="-1"></span>
+        <div class="set-stick"><canvas aria-hidden="true"></canvas><div class="set-labs" aria-hidden="true"></div><div class="set-hud"></div></div>
+        <div class="set-steps">
+          <div class="set-step" data-pos="l"><div><h2>名前を書かなければ、<br>分からない？</h2><p>架空の町に、一万人が暮らしています。この中の一人が、ある申込書を書きました。名前の欄は、空けたままです。</p></div></div>
+          <div class="set-step" data-pos="l"><div><h2>性別を書く</h2><p>一つ目の欄が埋まりました。当てはまらない人の姿が消え、町の人はおよそ半分になります。まだ、だれのことか分かりません。</p></div></div>
+          <div class="set-step" data-pos="l"><div><h2>生まれた年を書く</h2><p>同じ年に生まれた人だけが残ります。五千人が、一気に数十人になりました。</p></div></div>
+          <div class="set-step" data-pos="l"><div><h2>住んでいる町内を書く</h2><p>残りは、数えられるほどです。一つ一つは、だれにでも当てはまる、ありふれた答えでした。</p></div></div>
+          <div class="set-step" data-pos="l"><div><h2>誕生日を書く</h2><p>一人になりました。名前は、どこにも書いていません。</p><p>アメリカの人口を調べた2000年の研究では、性別、生年月日、郵便番号の三つだけで、87％の人が一人に絞られると見積もられました。別の研究者がのちに計算し直した値は、63％です。</p></div></div>
+          <div class="set-step" data-pos="l"><div><h2>だから、<br>減らせる欄を減らす</h2><p>一つの欄は小さくても、組み合わせると、その人を指す矢印になります。使わない情報は、集めないのがいちばん安全です。</p><p>次は、この申込書から、いらない欄を外してみてください。</p></div></div>
+        </div>
+      </section><!--/set-->
       <section tabindex="-1" id="read" class="work">
         <div class="wide">
           <small>架空の申込書　／　無料のオンライン講座</small>
@@ -170,7 +183,9 @@
         <p>利用目的の達成に必要な範囲を超えて取り扱うには、原則として事前に本人の同意がいる。</p>
       </section>
       <section tabindex="-1" class="sources narrow" id="sources">
-        <h2>出典・制作</h2>
+        <h2>出典・制作</h2><!--ss-->
+            <a href="https://dataprivacylab.org/projects/identifiability/">Sweeney（2000）「Simple Demographics Often Identify People Uniquely」 ↗</a>
+            <a href="https://crypto.stanford.edu/~pgolle/papers/census.html">Golle（2006）「Revisiting the Uniqueness of Simple Demographics in the US Population」 ↗</a><!--/ss-->
         <a href="https://www.ppc.go.jp/all_faq_index/faq1-q2-1/"
           >個人情報保護委員会｜よくある質問 Q2-1　利用目的の特定 ↗</a
         ><a href="https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/"
@@ -261,5 +276,6 @@
       <a class="totop" href="#top" aria-label="ページの先頭へ">↑</a>
     </footer>
     <script src="../assets/js/alive.js" defer></script>
+    <script src="../assets/js/set.js" defer></script>
   </body>
 </html>

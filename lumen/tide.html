@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="assets/light.css" />
     <script defer src="assets/tide.js"></script>
     <script defer src="assets/optics.js"></script>
+    <link rel="stylesheet" href="../assets/set.css" />
   </head>
   <body id="top" class="tide">
     <a class="skip" href="#read">本文へ</a>
@@ -131,6 +132,17 @@
           </div>
         </div>
       </section>
+      <!--set--><section class="set" data-scene="tide" aria-label="光る波の物語">
+        <span class="set-anchor" id="scene" tabindex="-1"></span>
+        <div class="set-stick"><canvas aria-hidden="true"></canvas><div class="set-labs" aria-hidden="true"></div><div class="set-hud"></div></div>
+        <div class="set-steps">
+          <div class="set-step" data-pos="l"><div><h2>暗い海で、<br>波だけが光る</h2><p>月のない夜。砕けた波の頭だけが、青く光っては消えます。手を入れてかき回すと、指のあとも光ります。</p><p>（画面の海も、なぞると光ります。）</p></div></div>
+          <div class="set-step" data-pos="l"><div><h2>もぐると、<br>光は粒だった</h2><p>光っているのは、水ではありません。水の中に浮かぶ、数えきれない小さな生き物です。水の流れが通りすぎた所から、順に光ります。</p></div></div>
+          <div class="set-step" data-pos="l"><div><h2>一つの細胞が、<br>一匹</h2><p>正体は、渦鞭毛藻という植物プランクトン。板を組んだよろいをまとい、二本のひげを動かして泳ぎます。体は、たった一つの細胞です。</p></div></div>
+          <div class="set-step" data-pos="l"><div><h2>触れてから、<br>0.02秒</h2><p>細胞の膜が押されると、中の酸性の度合いが変わり、光る物質が反応します。揺れてから光り始めるまで、100分の2秒もかかりません。光は、およそ10分の1秒で消えます。</p><p>右の数字は、ゆっくりにした時計です。</p></div></div>
+          <div class="set-step" data-pos="l"><div><h2>光は、<br>防犯ベルかもしれない</h2><p>なぜ光るのでしょう。食べに来た敵を照らして、その敵をねらうもっと大きな敵を呼ぶため、という考えがあります。</p><p>この魚の形は、どこにも描いていません。見えているのは、触れられた細胞の光だけです。</p></div></div>
+        </div>
+      </section><!--/set-->
       <article id="read" tabindex="-1">
         <div class="reading">
           <aside>
@@ -356,7 +368,8 @@
               <p>光点の数、動きや余光の長さは演出上の設定です。観測した個体数や発光時間ではありません。</p>
             </details>
             <section id="source">
-              <h3>出典と制作</h3>
+              <h3>出典と制作</h3><!--ss-->
+            <a href="https://latzlab.ucsd.edu/bioluminescence/dinoflagellates-and-red-tides/dinoflagellate-bioluminescence/">Latz Laboratory（スクリップス海洋研究所）｜Dinoflagellate bioluminescence ↗</a><!--/ss-->
               <a href="https://scripps.ucsd.edu/news/everything-you-wanted-know-about-red-tides"
                 >スクリップス海洋研究所｜Everything You Wanted to Know About Red Tides（2020） ↗</a
               ><a href="https://oceanservice.noaa.gov/facts/biolum.html"
@@ -583,5 +596,6 @@
       </nav>
     </dialog>
     <script src="../assets/js/alive.js" defer></script>
+    <script src="../assets/js/set.js" defer></script>
   </body>
 </html>

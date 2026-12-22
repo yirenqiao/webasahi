@@ -60,7 +60,7 @@ vec3 k=S(u),c=mix(k,spin(u,C,.62,1.15*w/(1.+r*2.2),.16),a*w);
 float b=floor(t*1.6),x=h(vec2(b,3.)),y=h(vec2(b,7.)),e=fract(t*1.6);vec2 l=vec2(.32+x*.62,.22+y*.62);float s=length(q(u,l));
 float z=step(.45,h(vec2(b,11.)))*(exp(-e*9.)+.7*exp(-pow((e-.24)*18.,2.)));c+=vec3(.55,.75,1.)*z*exp(-s*s*34.)*(.15+pow(L(c),1.3)*2.3)*a;
 float q1=pow(1.-abs(2.*n(vec2(atan(q(u,l).y,q(u,l).x)*3.,s*22.)+b)-1.),26.)*exp(-s*14.)*z;c+=vec3(.8,.9,1.)*q1*2.*a;
-c=mix(c,c*c*(3.-2.*c),.55*a);return c*(1.+.1*a*sin(t*.5+r*6.));}` },
+c=min(c,vec3(1.));c=mix(c,c*c*(3.-2.*c),.55*a);return c*(1.+.1*a*sin(t*.5+r*6.));}` },
     /* 複眼：小さな目が順に光り、神経の火花が走る */
     fly: { c: [.586, .426], g: [1, .55, .35], k: { n: 2600, kind: 7, size: 3, col: [1, .62, .38], r: [.12, .85], a: .95 }, s: `
 vec3 k0(vec2 u){return S(u);}

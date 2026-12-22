@@ -8,6 +8,7 @@
     <meta name="author" content="QIAO YIREN" />
     <link rel="stylesheet" href="assets/news.css" />
     <script src="assets/story.js" defer></script>
+    <link rel="stylesheet" href="../assets/set.css" />
   </head>
   <body class="p5" id="top">
     <a class="skip" href="#read">本文へ移動</a>
@@ -90,7 +91,7 @@
             <div class="rubric">第5話　報告の規模　／　公表統計</div>
             <h1>「１件」の<br />向こう側</h1>
             <p class="question">千人を超える規模の報告は、件数と割合で見え方がどう変わるのか。</p>
-            <a class="start" href="#read"
+            <a class="start" href="#scene"
               ><span
                 ><svg
                   class="arr"
@@ -101,7 +102,7 @@
                   aria-hidden="true"
                 >
                   <path d="M0 9H30M22 1l8 8-8 8" /></svg></span
-              >グラフを比べる</a
+              >物語をはじめる</a
             >
           </div>
           <div class="cue">
@@ -112,6 +113,17 @@
           ><span class="credit">イメージ</span>
         </div>
       </section>
+      <!--set--><section class="set" data-scene="crowd" aria-label="一件の中の人たちの物語">
+        <span class="set-anchor" id="scene" tabindex="-1"></span>
+        <div class="set-stick"><canvas aria-hidden="true"></canvas><div class="set-labs" aria-hidden="true"></div><div class="set-hud"></div></div>
+        <div class="set-steps">
+          <div class="set-step" data-pos="l"><div><h2>交差点に、<br>1,001人</h2><p>それぞれに名前があり、住所があり、電話番号があります。赤い傘の一人だけを、目で追ってください。</p></div></div>
+          <div class="set-step" data-pos="l"><div><h2>集めると、<br>「1件」になる</h2><p>この1,001人の情報が、一度に漏れたとします。報告として数えられるのは、1件です。傘の人も、この中のどこかにいます。</p></div></div>
+          <div class="set-step" data-pos="l"><div><h2>そんな報告が、<br>1,032件</h2><p>2025年度に処理された報告のうち、1,001人以上のものの数です。ここにある一つ一つの丸が、千人を超える人の集まりです。</p><p>少なく見積もっても、103万人を超えます。省略せず、一人を一粒で描きました。</p></div></div>
+          <div class="set-step" data-pos="l"><div><h2>どこから、<br>漏れたのか</h2><p>863件は会社などの事業者、31件は国の機関、138件は地方の自治体からの報告です。数では事業者が圧倒的ですが、割合で見ると順番が変わります。次のグラフで確かめられます。</p></div></div>
+          <div class="set-step" data-pos="l"><div><h2>赤い一粒に、戻る</h2><p>大きな数字の中にいるとき、人は点になります。でも、近づけば、いつもだれか一人です。</p></div></div>
+        </div>
+      </section><!--/set-->
       <section tabindex="-1" id="read" class="compare">
         <div class="wide">
           <div>
@@ -242,7 +254,7 @@
         </p>
       </section>
       <section tabindex="-1" class="sources narrow" id="sources">
-        <h2>出典・制作</h2>
+        <h2>出典・制作</h2><!--ss--><!--/ss-->
         <a href="https://www.ppc.go.jp/aboutus/report/annual_report_2025/"
           >個人情報保護委員会｜令和７年度 年次報告　付表２（２）② ↗</a
         >
@@ -331,5 +343,6 @@
       <a class="totop" href="#top" aria-label="ページの先頭へ">↑</a>
     </footer>
     <script src="../assets/js/alive.js" defer></script>
+    <script src="../assets/js/set.js" defer></script>
   </body>
 </html>
