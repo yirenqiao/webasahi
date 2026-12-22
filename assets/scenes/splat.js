@@ -16,7 +16,7 @@ SET.define("splat", {
 void main(){float id=float(gl_VertexID),h=h11(id*.137),g=h11(id*.71+2.);vec3 p=a.xyz;float k=3.4/(3.4-p.z);vec3 f=vec3(p.x*k,p.y*k,0.);if(b.w>2.5&&b.w<3.5)f.y=(p.y*k);p=mix(p,f,flat0);
 float bu=burst*(.4+h);p+=vec3(sin(id*1.7),cos(id*2.3),sin(id*.9))*bu*.10*(1.+abs(a.z)*.2);if(b.w>2.5&&b.w<3.5)p.y+=.012*sin(p.x*9.+t*1.3+p.z*5.)*(1.-flat0);
 float keep=step(h,mix(1.,.10,hole));vec4 P=VP*vec4(p,1.);gl_Position=P;float s=un*b.z*mix(1.,1./k,1.-flat0)*sc;s=un*b.z*sc*mix(1.,k,flat0);float px=s*H*F/max(P.w,.05);gl_PointSize=clamp(px*2.4,1.,mix(90.,240.,step(4.,sc)))*mix(1.,1.7,hole);float ed=b.w>2.5?mix(smoothstep(3.43*.5,3.43*.38,abs(f.x)),1.,flat0):1.;float al=ed*keep*smoothstep(.12,.5,P.w)*clamp(px*2.4,.25,1.);vec3 col=pow(vec3(a.w,b.xy),vec3(2.1))*1.7;if(b.w>1.5&&b.w<2.5)col*=1.5;c=vec4(col,al);sf=sc;}`, `in vec4 c;in float sf;out vec4 o;void main(){vec2 q=gl_PointCoord*2.-1.;float r=dot(q,q);if(r>1.)discard;float a=exp(-r*3.2)*c.a;a=clamp(a*1.35,0.,1.);o=vec4(c.rgb*a,a);}`);
-    S.hud.innerHTML = `<div class="set-meter"><b></b><span></span></div><p class="set-note">元の写真風画像は生成AIのイメージ。奥行きは、この場面のために人の手で決めた値</p>`; S.mt = S.hud.querySelector(".set-meter"); S.mb = S.mt.querySelector("b"); S.ms = S.mt.querySelector("span");
+    S.hud.innerHTML = `<div class="set-meter"><b></b><span></span></div><p class="set-note">元の写真風画像は生成AIのイメージ。奥行きは、この場面のために決めた仮の値</p>`; S.mt = S.hud.querySelector(".set-meter"); S.mb = S.mt.querySelector("b"); S.ms = S.mt.querySelector("span");
   },
   frame(S) {
     const { gl, ss, mix } = S, P = S.P, u = S.u, ph = S.phone, deep = ss(1.35, 1.95, P), sw = Math.sin(S.t * .33), o0 = ss(.3, .9, P), walk = ss(3.35, 4.4, P) * (1 - ss(4.55, 5.1, P));
