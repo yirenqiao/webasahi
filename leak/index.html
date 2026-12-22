@@ -1,123 +1,109 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>漏れた、二億人分。</title>
-<meta name="description" content="上場企業の個人情報漏えい・紛失事故（2012〜2025年）を、1粒＝1,000人の金粉で描いたデータストーリーです。">
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#1d0908">
-<link rel="preload" href="../assets/fonts/mincho-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
-</head>
+<meta content="上場企業の個人情報漏えい・紛失事故（2012〜2025年）を、1粒＝1,000人の金粉で描いたデータストーリーです。" name="description"/>
+<meta content="noindex" name="robots"/>
+<meta content="#1d0908" name="theme-color"/>
+<link as="font" crossorigin="" href="../assets/fonts/mincho-800.woff2" rel="preload" type="font/woff2"/>
+<link href="styles.css" rel="stylesheet"/>
+<link href="../assets/guide.css" rel="stylesheet"/></head>
 <body>
 <a class="skip" href="#data">本文と数字だけを読む</a>
-<header class="bar">
-  <a class="home" href="../index.html">QIAO YIREN 作品集</a>
-  <nav><a href="../journey/index.html#leak">旅に戻る</a><a href="#data">データと出典</a><a href="#about">制作について</a></nav>
-</header>
-
+<header class="gh bar" data-page="leak/index.html"><nav aria-label="いまの場所"><ol><li><a class="gh-home" href="../index.html"><i></i>作品集</a></li><li><span aria-current="page">漏れた、二億人分。</span></li></ol></nav><div class="gh-r"><a class="gh-j" hidden="" href="../journey/index.html#leak">旅に戻る</a><a class="gh-s" href="#about">出典</a><a class="gh-m" href="#gmap"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" width="22"><circle cx="12" cy="12" r="3.2"></circle><circle cx="4" cy="5.5" r="1.9"></circle><circle cx="20" cy="6" r="1.9"></circle><circle cx="5" cy="19" r="1.9"></circle><circle cx="19.5" cy="18.5" r="1.9"></circle><path d="M5.6 6.7 9.5 9.9M18.4 7.2 14.7 10.2M6.3 17.6 9.8 14.5M18 17.2 14.6 14.1"></path></svg>全体図</a></div><b class="gh-p"></b></header>
 <main>
-<section id="story" aria-label="データストーリー">
-  <div class="stage">
-    <canvas id="gl" aria-hidden="true"></canvas>
-    <div id="labels" aria-hidden="true"></div>
-    <div id="tip" role="status" hidden></div>
-
-    <article class="say first" data-k="0">
-      <h1>漏れた、<br>二億人分。</h1>
-      <div class="body">
-        <p>二〇一二年から二〇二五年までに、上場企業とその子会社が公表した個人情報の漏えい・紛失は、千六百三十四件。可能性があるものも含めると、延べ二億千三百十三万人分にのぼります。</p>
-        <p class="key"><i></i><span id="unit">この金粉の一粒が、千人分です。</span></p>
-      </div>
-    </article>
-
-    <article class="say" data-k="1">
-      <h2>一年で、<br>四千万人分。</h2>
-      <div class="body"><p>人数は、年によって大きく動きます。二〇二三年は四千九十万人分。前の年の約七倍でした。面積が、そのまま人数です。</p></div>
-    </article>
-
-    <article class="say" data-k="2">
-      <h2>たった一件で、<br>七百万人分。</h2>
-      <div class="body"><p>大きく動く理由は、数百万人規模の事故です。二〇二五年は、上位の二件だけで、一年の合計のほぼ半分を占めました。</p></div>
-    </article>
-
-    <article class="say" data-k="3">
-      <h2>六割が、<br>不正アクセス。</h2>
-      <div class="body"><p>円の一つが、事故の一件です。貝の色は、ウイルス感染や不正アクセスによるもの。二〇二一年は半分でしたが、二〇二五年は百八十件のうち百十六件に増えました。</p></div>
-    </article>
-
-    <article class="say" data-k="4">
-      <h2>人のミスも、<br>三割を超える。</h2>
-      <div class="body"><p>誤送信、紛失、持ち出し。人が関わる原因は、二〇二五年に六十二件ありました。システムだけでなく、毎日の作業の手順も守りの一つです。</p></div>
-    </article>
-
-    <article class="say" data-k="5">
-      <h2>いまも、二十二分に<br>一件の報告。</h2>
-      <div class="body"><p>二〇二六年四月から九月に、個人情報保護委員会が処理した漏えい等の報告は、一万二千五十二件。一日におよそ六十六件です。会社だけでなく、国や自治体の報告も含みます。</p></div>
-    </article>
-
-    <ul class="legend" id="legend" aria-label="原因をえらぶと、その円だけが明るくなります"></ul>
-    <p class="hint" id="hint">スクロールして読む</p>
-  </div>
+<section aria-label="データストーリー" id="story">
+<div class="stage">
+<canvas aria-hidden="true" id="gl"></canvas>
+<div aria-hidden="true" id="labels"></div>
+<div hidden="" id="tip" role="status"></div>
+<article class="say first" data-k="0">
+<h1>漏れた、<br/>二億人分。</h1>
+<div class="body">
+<p>二〇一二年から二〇二五年までに、上場企業とその子会社が公表した個人情報の漏えい・紛失は、千六百三十四件。可能性があるものも含めると、延べ二億千三百十三万人分にのぼります。</p>
+<p class="key"><i></i><span id="unit">この金粉の一粒が、千人分です。</span></p>
+</div>
+</article>
+<article class="say" data-k="1">
+<h2>一年で、<br/>四千万人分。</h2>
+<div class="body"><p>人数は、年によって大きく動きます。二〇二三年は四千九十万人分。前の年の約七倍でした。面積が、そのまま人数です。</p></div>
+</article>
+<article class="say" data-k="2">
+<h2>たった一件で、<br/>七百万人分。</h2>
+<div class="body"><p>大きく動く理由は、数百万人規模の事故です。二〇二五年は、上位の二件だけで、一年の合計のほぼ半分を占めました。</p></div>
+</article>
+<article class="say" data-k="3">
+<h2>六割が、<br/>不正アクセス。</h2>
+<div class="body"><p>円の一つが、事故の一件です。貝の色は、ウイルス感染や不正アクセスによるもの。二〇二一年は半分でしたが、二〇二五年は百八十件のうち百十六件に増えました。</p></div>
+</article>
+<article class="say" data-k="4">
+<h2>人のミスも、<br/>三割を超える。</h2>
+<div class="body"><p>誤送信、紛失、持ち出し。人が関わる原因は、二〇二五年に六十二件ありました。システムだけでなく、毎日の作業の手順も守りの一つです。</p></div>
+</article>
+<article class="say" data-k="5">
+<h2>いまも、二十二分に<br/>一件の報告。</h2>
+<div class="body"><p>二〇二六年四月から九月に、個人情報保護委員会が処理した漏えい等の報告は、一万二千五十二件。一日におよそ六十六件です。会社だけでなく、国や自治体の報告も含みます。</p></div>
+</article>
+<ul aria-label="原因をえらぶと、その円だけが明るくなります" class="legend" id="legend"></ul>
+<p class="hint" id="hint">スクロールして読む</p>
+</div>
 </section>
-
 <section id="act">
-  <h2>自分を守る、三つのこと</h2>
-  <ol>
-    <li><b>パスワードを使い回さない</b><span>一つ漏れても、ほかのサービスに入られません。</span></li>
-    <li><b>多要素認証をオンにする</b><span>パスワードが漏れても、もう一つの確認で止められます。</span></li>
-    <li><b>お知らせが来たら、すぐ変える</b><span>変えたあとは、会社をまねた偽メールにも注意します。</span></li>
-  </ol>
+<h2>自分を守る、三つのこと</h2>
+<ol>
+<li><b>パスワードを使い回さない</b><span>一つ漏れても、ほかのサービスに入られません。</span></li>
+<li><b>多要素認証をオンにする</b><span>パスワードが漏れても、もう一つの確認で止められます。</span></li>
+<li><b>お知らせが来たら、すぐ変える</b><span>変えたあとは、会社をまねた偽メールにも注意します。</span></li>
+</ol>
 </section>
-
 <section id="data">
-  <h2>データと出典</h2>
-  <div class="cols">
-    <div>
-      <h3>上場企業とその子会社の事故</h3>
-      <div class="scroll"><table><thead><tr><th scope="col">年</th><th scope="col">件数</th><th scope="col">うち不正アクセス</th><th scope="col">公表した会社</th><th scope="col">人数</th></tr></thead><tbody id="t1"></tbody></table></div>
-    </div>
-    <div>
-      <h3>2025年の原因</h3>
-      <div class="scroll"><table><thead><tr><th scope="col">原因</th><th scope="col">件数</th><th scope="col">割合</th></tr></thead><tbody id="t2"></tbody></table></div>
-      <h3>個人情報保護委員会が処理した報告</h3>
-      <div class="scroll"><table><tbody><tr><th scope="row">2026年4〜6月</th><td>6,101件</td></tr><tr><th scope="row">2026年7〜9月</th><td>5,951件</td></tr><tr><th scope="row">1日あたり</th><td>約66件（12,052件÷183日）</td></tr></tbody></table></div>
-    </div>
-  </div>
-  <h3>読むときの注意</h3>
-  <ul class="notes">
-    <li>人数は「漏えいの可能性」を含みます。人数を公表していない事故は入っていません。</li>
-    <li>「2012〜2020年」の人数は、2025年までの累計から2021〜2025年の合計を差し引いて計算しました。</li>
-    <li>最初の画面以外でも、粒の総数は変わりません。ただし、事故の件数や1日の報告を表す場面では、粒ではなく円や玉を数えます。</li>
-    <li>東京商工リサーチの数字は公表された事故の集計、個人情報保護委員会の数字は処理した報告の件数です。後者は国の機関や自治体の報告も含みます。対象が違うため、そのまま比べることはできません。</li>
-    <li>2025年の「その他」2件は、4つの原因の合計（178件）と全体（180件）の差です。</li>
-  </ul>
-  <h3>出典</h3>
-  <ul class="notes src">
-    <li><a href="https://www.tsr-net.co.jp/data/detail/1202348_1527.html">東京商工リサーチ　2025年「上場企業の個人情報漏えい・紛失事故」調査（2026年1月30日）</a></li>
-    <li><a href="https://www.tsr-net.co.jp/data/detail/1200872_1527.html">同　2024年の調査</a>、<a href="https://www.tsr-net.co.jp/data/detail/1198311_1527.html">2023年の調査</a>、<a href="https://www.tsr-net.co.jp/data/detail/1197322_1527.html">2022年の調査</a></li>
-    <li><a href="https://scan.netsecurity.ne.jp/article/2022/01/21/46986.html">ScanNetSecurity　2021年の調査結果の紹介記事</a></li>
-    <li>個人情報保護委員会　漏えい等報告の処理状況　<a href="https://www.ppc.go.jp/files/pdf/260902quarter-report_roueihoukoku.pdf">令和8年度第1四半期</a>、<a href="https://www.ppc.go.jp/files/pdf/261125quarter-report_roueihoukoku.pdf">第2四半期</a></li>
-  </ul>
+<h2>データと出典</h2>
+<div class="cols">
+<div>
+<h3>上場企業とその子会社の事故</h3>
+<div class="scroll"><table><thead><tr><th scope="col">年</th><th scope="col">件数</th><th scope="col">うち不正アクセス</th><th scope="col">公表した会社</th><th scope="col">人数</th></tr></thead><tbody id="t1"></tbody></table></div>
+</div>
+<div>
+<h3>2025年の原因</h3>
+<div class="scroll"><table><thead><tr><th scope="col">原因</th><th scope="col">件数</th><th scope="col">割合</th></tr></thead><tbody id="t2"></tbody></table></div>
+<h3>個人情報保護委員会が処理した報告</h3>
+<div class="scroll"><table><tbody><tr><th scope="row">2026年4〜6月</th><td>6,101件</td></tr><tr><th scope="row">2026年7〜9月</th><td>5,951件</td></tr><tr><th scope="row">1日あたり</th><td>約66件（12,052件÷183日）</td></tr></tbody></table></div>
+</div>
+</div>
+<h3>読むときの注意</h3>
+<ul class="notes">
+<li>人数は「漏えいの可能性」を含みます。人数を公表していない事故は入っていません。</li>
+<li>「2012〜2020年」の人数は、2025年までの累計から2021〜2025年の合計を差し引いて計算しました。</li>
+<li>最初の画面以外でも、粒の総数は変わりません。ただし、事故の件数や1日の報告を表す場面では、粒ではなく円や玉を数えます。</li>
+<li>東京商工リサーチの数字は公表された事故の集計、個人情報保護委員会の数字は処理した報告の件数です。後者は国の機関や自治体の報告も含みます。対象が違うため、そのまま比べることはできません。</li>
+<li>2025年の「その他」2件は、4つの原因の合計（178件）と全体（180件）の差です。</li>
+</ul>
+<h3>出典</h3>
+<ul class="notes src">
+<li><a href="https://www.tsr-net.co.jp/data/detail/1202348_1527.html">東京商工リサーチ　2025年「上場企業の個人情報漏えい・紛失事故」調査（2026年1月30日）</a></li>
+<li><a href="https://www.tsr-net.co.jp/data/detail/1200872_1527.html">同　2024年の調査</a>、<a href="https://www.tsr-net.co.jp/data/detail/1198311_1527.html">2023年の調査</a>、<a href="https://www.tsr-net.co.jp/data/detail/1197322_1527.html">2022年の調査</a></li>
+<li><a href="https://scan.netsecurity.ne.jp/article/2022/01/21/46986.html">ScanNetSecurity　2021年の調査結果の紹介記事</a></li>
+<li>個人情報保護委員会　漏えい等報告の処理状況　<a href="https://www.ppc.go.jp/files/pdf/260902quarter-report_roueihoukoku.pdf">令和8年度第1四半期</a>、<a href="https://www.ppc.go.jp/files/pdf/261125quarter-report_roueihoukoku.pdf">第2四半期</a></li>
+</ul>
 </section>
-
 <section id="about">
-  <h2>制作について</h2>
-  <dl>
-    <dt>なぜ金粉か</dt><dd>個人情報は、一人ひとりにとって価値のあるものです。その重さを、漆に金粉をまく「蒔絵（まきえ）」の見た目に重ねました。飾りではなく、粒の数がそのまま人数になっています。</dd>
-    <dt>描き方</dt><dd>約21万粒を WebGL2 でリアルタイムに描いています。ライブラリは使わず、粒の動き、光のにじみ、床の映り込みをシェーダーで計算します。スマートフォンでは1粒を4,000人分にして、粒の数を減らします。</dd>
-    <dt>読みやすさ</dt><dd>動きを減らす設定にすると、粒は飛ばずに静かに切り替わります。WebGL が使えない環境では、静止画で表示します。すべての数字は、上の表でも読めます。</dd>
-    <dt>担当</dt><dd>QIAO YIREN。テーマ、数字選び、構成を決め、表示と数字を確認しました。コードの作成には生成AIを使っています。</dd>
-    <dt>書体</dt><dd>しっぽり明朝、Zen角ゴシックNew（どちらも SIL Open Font License 1.1）</dd>
-  </dl>
-  <p>ポートフォリオ用の作品です。報道機関の記事ではありません。</p>
-  <p><a class="back" href="../index.html">作品集へ戻る</a></p>
+<h2>制作について</h2>
+<dl>
+<dt>なぜ金粉か</dt><dd>個人情報は、一人ひとりにとって価値のあるものです。その重さを、漆に金粉をまく「蒔絵（まきえ）」の見た目に重ねました。飾りではなく、粒の数がそのまま人数になっています。</dd>
+<dt>描き方</dt><dd>約21万粒を WebGL2 でリアルタイムに描いています。ライブラリは使わず、粒の動き、光のにじみ、床の映り込みをシェーダーで計算します。スマートフォンでは1粒を4,000人分にして、粒の数を減らします。</dd>
+<dt>読みやすさ</dt><dd>動きを減らす設定にすると、粒は飛ばずに静かに切り替わります。WebGL が使えない環境では、静止画で表示します。すべての数字は、上の表でも読めます。</dd>
+<dt>担当</dt><dd>QIAO YIREN。テーマ、数字選び、構成を決め、表示と数字を確認しました。コードの作成には生成AIを使っています。</dd>
+<dt>書体</dt><dd>しっぽり明朝、Zen角ゴシックNew（どちらも SIL Open Font License 1.1）</dd>
+</dl>
+<p>ポートフォリオ用の作品です。報道機関の記事ではありません。</p>
+<p><a class="back" href="../index.html">作品集へ戻る</a></p>
 </section>
-</main>
+</main><section aria-labelledby="gmt" class="gm" id="gmap"><canvas aria-hidden="true"></canvas><div class="gm-in"><h2 id="gmt">全体図</h2><p class="gm-c"></p><div class="gm-hub"><div aria-hidden="true" class="gm-lens"></div><a class="gh1" data-id="index.html" href="../index.html"><b>QIAO YIREN</b><span>作品集の表紙へ</span></a><p aria-hidden="true" class="gm-t"><b></b><span></span></p></div><ul class="gm-top"><li><a class="gn big" data-id="journey/index.html" href="../journey/index.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/journey-index.webp" width="168"/></span><b>光のゆくえ</b><small data-t="光のゆくえ">26の場面をめぐる、一つの旅</small></a></li><li><a aria-current="page" class="gn big" data-id="leak/index.html" href="../leak/index.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/leak-index.webp" width="168"/></span><b>漏れた、二億人分。</b><small data-t="漏れた、二億人分。">金粉一粒が、千人分</small></a></li></ul><ol aria-label="光のゆくえの場面" class="gm-st"><li style="--i:0"><a data-st="galaxy" href="../journey/index.html#galaxy" tabindex="-1"><span>銀河の輪</span></a></li><li style="--i:1"><a data-st="sun" href="../journey/index.html#sun" tabindex="-1"><span>太陽</span></a></li><li style="--i:2"><a data-st="transit" href="../journey/index.html#transit" tabindex="-1"><span>惑星の影</span></a></li><li style="--i:3"><a data-st="night" href="../journey/index.html#night" tabindex="-1"><span>夜の地球</span></a></li><li style="--i:4"><a data-st="storm" href="../journey/index.html#storm" tabindex="-1"><span>台風</span></a></li><li style="--i:5"><a data-st="tide" href="../journey/index.html#tide" tabindex="-1"><span>光る波</span></a></li><li style="--i:6"><a data-st="whale" href="../journey/index.html#whale" tabindex="-1"><span>クジラ</span></a></li><li style="--i:7"><a data-st="seabed" href="../journey/index.html#seabed" tabindex="-1"><span>海の底</span></a></li><li style="--i:8"><a data-st="cable" href="../journey/index.html#cable" tabindex="-1"><span>通信ケーブル</span></a></li><li style="--i:9"><a data-st="train" href="../journey/index.html#train" tabindex="-1"><span>電車の窓</span></a></li><li style="--i:10"><a data-st="eye" href="../journey/index.html#eye" tabindex="-1"><span>瞳</span></a></li><li style="--i:11"><a data-st="wave" href="../journey/index.html#wave" tabindex="-1"><span>光の波</span></a></li><li style="--i:12"><a data-st="film" href="../journey/index.html#film" tabindex="-1"><span>シャボン玉</span></a></li><li style="--i:13"><a data-st="fly" href="../journey/index.html#fly" tabindex="-1"><span>ハエの目</span></a></li><li style="--i:14"><a data-st="phone" href="../journey/index.html#phone" tabindex="-1"><span>スマートフォン</span></a></li><li style="--i:15"><a data-st="form" href="../journey/index.html#form" tabindex="-1"><span>申込の画面</span></a></li><li style="--i:16"><a data-st="gate" href="../journey/index.html#gate" tabindex="-1"><span>入館証</span></a></li><li style="--i:17"><a data-st="desk" href="../journey/index.html#desk" tabindex="-1"><span>窓口</span></a></li><li style="--i:18"><a data-st="cross" href="../journey/index.html#cross" tabindex="-1"><span>交差点</span></a></li><li style="--i:19"><a data-st="grain" href="../journey/index.html#grain" tabindex="-1"><span>一粒</span></a></li><li style="--i:20"><a data-st="leak" href="../journey/index.html#leak" tabindex="-1"><span>二億人分</span></a></li><li style="--i:21"><a data-st="years" href="../journey/index.html#years" tabindex="-1"><span>14年分</span></a></li><li style="--i:22"><a data-st="aurora" href="../journey/index.html#aurora" tabindex="-1"><span>オーロラ</span></a></li><li style="--i:23"><a data-st="earth" href="../journey/index.html#earth" tabindex="-1"><span>地球</span></a></li><li style="--i:24"><a data-st="hole" href="../journey/index.html#hole" tabindex="-1"><span>ブラックホール</span></a></li><li style="--i:25"><a data-st="return" href="../journey/index.html#return" tabindex="-1"><span>もう一度、銀河へ</span></a></li></ol><div class="gm-s scope"><a class="gs" data-id="scope/index.html" href="../scope/index.html"><b>SCOPE</b><small>科学とAIの最前線</small></a><ul><li><a class="gn" data-id="scope/coda.html" href="../scope/coda.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/scope-coda.webp" width="168"/></span><b>クジラの声</b><small data-t="クジラは、何を話す？">8,719の声を、すべて並べる</small></a></li><li><a class="gn" data-id="scope/math.html" href="../scope/math.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/scope-math.webp" width="168"/></span><b>AIと数学</b><small data-t="その一本を、どう見つける？">答えは、足した線の中にある</small></a></li><li><a class="gn" data-id="scope/storm.html" href="../scope/storm.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/scope-storm.webp" width="168"/></span><b>台風の進路</b><small data-t="台風の進路は、一本じゃない。">75年分、1,960個の経路</small></a></li><li><a class="gn" data-id="scope/fly.html" href="../scope/fly.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/scope-fly.webp" width="168"/></span><b>脳の配線図</b><small data-t="小さな脳の、巨大な地図。">139,248個の神経細胞</small></a></li><li><a class="gn" data-id="scope/splat.html" href="../scope/splat.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/scope-splat.webp" width="168"/></span><b>立体の記憶</b><small data-t="写真の中を、歩けるか。">一枚の写真を、点にほどく</small></a></li><li><a class="gn" data-id="scope/shadow.html" href="../scope/shadow.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/scope-shadow.webp" width="168"/></span><b>ブラックホール</b><small data-t="見えない穴を、どう写す。">曲がる光を、一点ずつ計算する</small></a></li></ul></div><div class="gm-s lumen"><a class="gs" data-id="lumen/index.html" href="../lumen/index.html"><b>LUMEN</b><small>光をめぐる六つの物語</small></a><ul><li><a class="gn" data-id="lumen/tide.html" href="../lumen/tide.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/lumen-tide.webp" width="168"/></span><b>生物発光</b><small data-t="波はなぜ、青く光る。">なぞった所だけが光る海</small></a></li><li><a class="gn" data-id="lumen/film.html" href="../lumen/film.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/lumen-film.webp" width="168"/></span><b>薄膜干渉</b><small data-t="色のない膜に、虹が浮かぶ。">厚さが、そのまま色になる</small></a></li><li><a class="gn" data-id="lumen/slits.html" href="../lumen/slits.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/lumen-slits.webp" width="168"/></span><b>二重スリット</b><small data-t="光と光が、闇をつくる。">波でもあり、粒でもある</small></a></li><li><a class="gn" data-id="lumen/aurora.html" href="../lumen/aurora.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/lumen-aurora.webp" width="168"/></span><b>極光</b><small data-t="夜空に降りる、光の幕。">いまの予測を読みこむ</small></a></li><li><a class="gn" data-id="lumen/transit.html" href="../lumen/transit.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/lumen-transit.webp" width="168"/></span><b>系外惑星</b><small data-t="星が陰ると、惑星が見える。">見つかった6,488個を全部</small></a></li><li><a class="gn" data-id="lumen/lens.html" href="../lumen/lens.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/lumen-lens.webp" width="168"/></span><b>重力レンズ</b><small data-t="宇宙に浮かぶ、光の輪。">見えない重さを、動かす</small></a></li></ul></div><div class="gm-s privacy"><a class="gs" data-id="privacy/index.html" href="../privacy/index.html"><b>個人情報のゆくえ</b><small>暮らしの中の五つの場面</small></a><ul><li><a class="gn" data-id="privacy/paper-balance.html" href="../privacy/paper-balance.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/privacy-paper-balance.webp" width="168"/></span><b>一枚の書類</b><small data-t="一枚の書類が手を離れて">一件を、紙一枚で積む</small></a></li><li><a class="gn" data-id="privacy/verify-notice.html" href="../privacy/verify-notice.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/privacy-verify-notice.webp" width="168"/></span><b>届いた通知</b><small data-t="その通知、信じますか">一通のメールを、はがす</small></a></li><li><a class="gn" data-id="privacy/data-collection.html" href="../privacy/data-collection.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/privacy-data-collection.webp" width="168"/></span><b>申込フォーム</b><small data-t="その入力欄、必要ですか">一万人が、一人になるまで</small></a></li><li><a class="gn" data-id="privacy/access-timeline.html" href="../privacy/access-timeline.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/privacy-access-timeline.webp" width="168"/></span><b>消えない権限</b><small data-t="権限はいつ消えたのか">帰った人の部屋に、残る灯り</small></a></li><li><a class="gn" data-id="privacy/impact-size.html" href="../privacy/impact-size.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/privacy-impact-size.webp" width="168"/></span><b>報告の規模</b><small data-t="「1件」の向こう側">103万人を、一人一粒で</small></a></li></ul></div></div></section>
 <script src="../assets/js/grain.js"></script>
 <script src="data.js"></script>
 <script src="shapes.js"></script>
 <script src="story.js"></script>
-</body>
+<script defer="" src="../assets/js/guide.js"></script></body>
 </html>

@@ -3,30 +3,17 @@
   const $ = (s) => document.querySelector(s),
     all = (s) => Array.from(document.querySelectorAll(s)),
     root = document.documentElement,
-    reduce = matchMedia("(prefers-reduced-motion: reduce)"),
-    menu = $("dialog");
+    reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const clamp = (n) => Math.max(0, Math.min(1, n)),
     { sin, cos, PI } = Math;
   root.classList.add("js");
-  $(".menu").onclick = (e) => {
-    if (menu.showModal) {
-      e.preventDefault();
-      menu.showModal();
-    }
-  };
-  menu.onclick = (e) => {
-    if (e.target === menu || e.target.closest("a")) menu.close();
-  };
-  const header = $("header"),
-    slides = all(".slide"),
+  const slides = all(".slide"),
     links = all(".rail a"),
     lead = $(".opening"),
     mode = document.body.className,
     fx = $(".fx");
   let frame = 0,
     anim = false,
-    lab,
-    screen,
     prev = -1;
   function size(canvas, limit = 1.6) {
     const ratio = Math.min(devicePixelRatio || 1, limit),
@@ -40,89 +27,6 @@
     const ctx = canvas.getContext("2d");
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     return { ctx, w, h };
-  }
-  function render() {
-    if (screen) {
-      const dims = size(screen, 2);
-      if (dims) lab.draw(dims.ctx, dims.w, dims.h);
-    }
-  }
-  if (lead && window.feature) {
-    const panel = $(".panel"),
-      range = all(".panel input"),
-      bts = all(".choice button");
-    let selected = 0;
-    const setVal = (name, txt) => {
-      const field = $("#" + name);
-      field.setAttribute("aria-valuetext", txt);
-      $("#" + name + "Txt").textContent = txt;
-    };
-    const say = (out, msg) => {
-      for (const [sel, v] of [
-        ["#readout", out],
-        ["#response", msg],
-      ])
-        if ($(sel).textContent !== v) $(sel).textContent = v;
-    };
-    const num = (id) => Number($("#" + id).value);
-    const pick = () => selected;
-    const refresh = () => {
-      lab.change?.();
-      render();
-    };
-    const choose = (i) => {
-      selected = i;
-      bts.forEach((b, n) => b.setAttribute("aria-pressed", String(i === n)));
-      refresh();
-    };
-    const drag = (fn) => {
-      let down = false,
-        start;
-      screen.onpointerdown = (e) => {
-        if (!e.isPrimary || e.button !== 0) return;
-        screen.setPointerCapture(e.pointerId);
-        down = true;
-        start = e.clientX;
-        move(e, true);
-      };
-      function move(e, first = false) {
-        if (!down || !e.isPrimary) return;
-        let r = screen.getBoundingClientRect();
-        fn(
-          (e.clientX - r.x) / r.width,
-          (e.clientY - r.y) / r.height,
-          (e.clientX - start) / r.width,
-          first,
-          r.width,
-          r.height,
-        );
-        refresh();
-      }
-      screen.onpointermove = (e) => move(e);
-      screen.onpointercancel = screen.onlostpointercapture = screen.onpointerup = () => (down = false);
-    };
-    screen = $("#viz");
-    try {
-      lab = window.feature({ $, num, pick, say, setVal, drag, render, reduce });
-      $(".lab").hidden = false;
-      $(".offline").hidden = true;
-      panel.oninput = refresh;
-      bts.forEach((b, i) => (b.onclick = () => choose(i)));
-      $("#reset").onclick = () => {
-        range.forEach((el) => {
-          el.value = el.defaultValue;
-          el.checked = el.defaultChecked;
-        });
-        choose(0);
-      };
-      choose(0);
-      new ResizeObserver(render).observe(screen);
-    } catch (e) {
-      $(".lab").hidden = true;
-      $(".offline").hidden = false;
-      screen = null;
-      console.error(e);
-    }
   }
   function overlay(t) {
     const { ctx: c, w, h } = size(fx, 1.4);
@@ -217,8 +121,6 @@
   function paint() {
     frame = 0;
     const h = innerHeight;
-    header.classList.toggle("slim", scrollY > 42);
-    header.style.setProperty("--done", clamp(scrollY / (root.scrollHeight - h || 1)));
     if (slides.length) {
       let active = 0;
       slides.forEach((el, i) => {

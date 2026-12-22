@@ -1,529 +1,133 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>科学とAIの最前線 ｜ SCOPE — QIAO YIREN</title>
-    <meta name="author" content="QIAO YIREN" />
-    <meta name="description" content="海の声からブラックホールまで、六つの体験で科学をたどる。" />
-    <link rel="icon" href="assets/iris.svg" />
-    <link rel="stylesheet" href="assets/style.css" />
-    <script defer src="assets/scope.js"></script>
-    <link rel="stylesheet" href="../assets/set.css" />
-  </head>
-  <body id="top" class="home">
-    <a class="skip" href="#read">本文へ</a>
-    <header>
-      <a class="logo" href="index.html" aria-label="SCOPE トップ"
-        ><svg viewBox="0 0 42 42" width="36" height="36" aria-hidden="true">
-          <ellipse
-            cx="21"
-            cy="21"
-            rx="8"
-            ry="19"
-            transform="rotate(0.0 21 21)"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.35"
-          />
-          <ellipse
-            cx="21"
-            cy="21"
-            rx="8"
-            ry="19"
-            transform="rotate(22.5 21 21)"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.35"
-          />
-          <ellipse
-            cx="21"
-            cy="21"
-            rx="8"
-            ry="19"
-            transform="rotate(45.0 21 21)"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.35"
-          />
-          <ellipse
-            cx="21"
-            cy="21"
-            rx="8"
-            ry="19"
-            transform="rotate(67.5 21 21)"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.35"
-          />
-          <ellipse
-            cx="21"
-            cy="21"
-            rx="8"
-            ry="19"
-            transform="rotate(90.0 21 21)"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.35"
-          />
-          <ellipse
-            cx="21"
-            cy="21"
-            rx="8"
-            ry="19"
-            transform="rotate(112.5 21 21)"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.35"
-          />
-          <ellipse
-            cx="21"
-            cy="21"
-            rx="8"
-            ry="19"
-            transform="rotate(135.0 21 21)"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.35"
-          />
-          <ellipse
-            cx="21"
-            cy="21"
-            rx="8"
-            ry="19"
-            transform="rotate(157.5 21 21)"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.35"
-          /></svg
-        >SCOPE</a
-      ><span class="folio">科学とAIの最前線　／　インタラクティブ特集</span>
-      <div><a class="tabi" href="../journey/index.html#earth">旅に戻る</a>
-        <a href="../index.html">作品集</a><a class="menu" href="#list">目次<i></i></a>
-      </div>
-      <div class="progress"></div>
-    </header>
-    <main id="read">
-      <h1 class="sr">SCOPE 科学とAIの最前線　全６編</h1>
-      <div class="tour">
-        <div class="anchor" id="s1"></div>
-        <section class="slide coda">
-          <div class="cover">
-            <div class="backdrop"><img src="assets/coda.webp" alt="" fetchpriority="high" /></div>
-
-            <div class="covercopy">
-              <div class="kicker"><span>01</span><i></i>BIOACOUSTICS</div>
-              <h2>クジラは、<br />何を話す？</h2>
-              <p>マッコウクジラの短い音の列。<br />その間隔を変えると、何が聞こえるだろう。</p>
-              <a class="entry" href="coda.html"
-                ><span
-                  ><svg
-                    aria-hidden="true"
-                    width="28"
-                    height="18"
-                    viewBox="0 0 30 18"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                  >
-                    <path d="M0 9h28M20 1l8 8-8 8" /></svg></span
-                >特集を開く</a
-              >
-            </div>
-            <span class="caption">イメージ</span>
-          </div>
-        </section>
-        <div class="anchor" id="s2"></div>
-        <section class="slide math">
-          <div class="cover">
-            <div class="backdrop"><img src="assets/math.webp" alt="" fetchpriority="auto" /></div>
-
-            <div class="covercopy">
-              <div class="kicker"><span>02</span><i></i>MACHINE REASONING</div>
-              <h2>その一本を、<br />どう見つける？</h2>
-              <p>数学オリンピックの難問に挑むAI。<br />証明を動かす補助線の役割を、円で試す。</p>
-              <a class="entry" href="math.html"
-                ><span
-                  ><svg
-                    aria-hidden="true"
-                    width="28"
-                    height="18"
-                    viewBox="0 0 30 18"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                  >
-                    <path d="M0 9h28M20 1l8 8-8 8" /></svg></span
-                >特集を開く</a
-              >
-            </div>
-            <span class="caption">模式図</span>
-          </div>
-        </section>
-        <div class="anchor" id="s3"></div>
-        <section class="slide storm">
-          <div class="cover">
-            <div class="backdrop"><img src="assets/storm.webp" alt="" fetchpriority="auto" /></div>
-
-            <div class="covercopy">
-              <div class="kicker"><span>03</span><i></i>AI WEATHER</div>
-              <h2>台風の進路は、<br />一本じゃない。</h2>
-              <p>同じ海の上から出発した50本の線。<br />予報の先にある、複数の未来をたどる。</p>
-              <a class="entry" href="storm.html"
-                ><span
-                  ><svg
-                    aria-hidden="true"
-                    width="28"
-                    height="18"
-                    viewBox="0 0 30 18"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                  >
-                    <path d="M0 9h28M20 1l8 8-8 8" /></svg></span
-                >特集を開く</a
-              >
-            </div>
-            <span class="caption">イメージ</span>
-          </div>
-        </section>
-        <div class="anchor" id="s4"></div>
-        <section class="slide fly">
-          <div class="cover">
-            <div class="backdrop"><img src="assets/fly.webp" alt="" fetchpriority="auto" /></div>
-
-            <div class="covercopy">
-              <div class="kicker"><span>04</span><i></i>CONNECTOMICS</div>
-              <h2>小さな脳の、<br />巨大な地図。</h2>
-              <p>ショウジョウバエ１匹の脳。<br />神経細胞を一つずつたどった先に、何が見える？</p>
-              <a class="entry" href="fly.html"
-                ><span
-                  ><svg
-                    aria-hidden="true"
-                    width="28"
-                    height="18"
-                    viewBox="0 0 30 18"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                  >
-                    <path d="M0 9h28M20 1l8 8-8 8" /></svg></span
-                >特集を開く</a
-              >
-            </div>
-            <span class="caption">イメージ</span>
-          </div>
-        </section>
-        <div class="anchor" id="s5"></div>
-        <section class="slide splat">
-          <div class="cover">
-            <div class="backdrop"><img src="assets/splat.webp" alt="" fetchpriority="auto" /></div>
-
-            <div class="covercopy">
-              <div class="kicker"><span>05</span><i></i>SPATIAL COMPUTING</div>
-              <h2>写真の中を、<br />歩けるか。</h2>
-              <p>視点をずらすと、柱の裏側が現れる。<br />平面の像と三次元の空間の境目を探る。</p>
-              <a class="entry" href="splat.html"
-                ><span
-                  ><svg
-                    aria-hidden="true"
-                    width="28"
-                    height="18"
-                    viewBox="0 0 30 18"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                  >
-                    <path d="M0 9h28M20 1l8 8-8 8" /></svg></span
-                >特集を開く</a
-              >
-            </div>
-            <span class="caption">模式図</span>
-          </div>
-        </section>
-        <div class="anchor" id="s6"></div>
-        <section class="slide shadow">
-          <div class="cover">
-            <div class="backdrop"><img src="assets/shadow.webp" alt="" fetchpriority="auto" /></div>
-
-            <div class="covercopy">
-              <div class="kicker"><span>06</span><i></i>COMPUTATIONAL IMAGING</div>
-              <h2>見えない穴を、<br />どう写す。</h2>
-              <p>遠い銀河の中心に浮かぶ光の輪。<br />望遠鏡が得た情報と、計算で補う像の境界へ。</p>
-              <a class="entry" href="shadow.html"
-                ><span
-                  ><svg
-                    aria-hidden="true"
-                    width="28"
-                    height="18"
-                    viewBox="0 0 30 18"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                  >
-                    <path d="M0 9h28M20 1l8 8-8 8" /></svg></span
-                >特集を開く</a
-              >
-            </div>
-            <span class="caption">イメージ</span>
-          </div>
-        </section>
-        <nav class="rail" aria-label="特集を選ぶ">
-          <a href="#s1" class="coda"
-            ><img src="assets/coda.webp" alt="" />
-            <div><em>01</em>クジラの声</div></a
-          ><a href="#s2" class="math"
-            ><img src="assets/math.webp" alt="" />
-            <div><em>02</em>AIと数学</div></a
-          ><a href="#s3" class="storm"
-            ><img src="assets/storm.webp" alt="" />
-            <div><em>03</em>台風の進路</div></a
-          ><a href="#s4" class="fly"
-            ><img src="assets/fly.webp" alt="" />
-            <div><em>04</em>脳の配線図</div></a
-          ><a href="#s5" class="splat"
-            ><img src="assets/splat.webp" alt="" />
-            <div><em>05</em>立体の記憶</div></a
-          ><a href="#s6" class="shadow"
-            ><img src="assets/shadow.webp" alt="" />
-            <div><em>06</em>ブラックホール</div></a
-          >
-        </nav>
-      </div>
-    </main>
-    <nav id="list" aria-label="全６編">
-      <a href="coda.html"
-        ><em>01</em>クジラの声<svg
-          aria-hidden="true"
-          width="28"
-          height="18"
-          viewBox="0 0 30 18"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.6"
-        >
-          <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
-      ><a href="math.html"
-        ><em>02</em>AIと数学<svg
-          aria-hidden="true"
-          width="28"
-          height="18"
-          viewBox="0 0 30 18"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.6"
-        >
-          <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
-      ><a href="storm.html"
-        ><em>03</em>台風の進路<svg
-          aria-hidden="true"
-          width="28"
-          height="18"
-          viewBox="0 0 30 18"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.6"
-        >
-          <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
-      ><a href="fly.html"
-        ><em>04</em>脳の配線図<svg
-          aria-hidden="true"
-          width="28"
-          height="18"
-          viewBox="0 0 30 18"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.6"
-        >
-          <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
-      ><a href="splat.html"
-        ><em>05</em>立体の記憶<svg
-          aria-hidden="true"
-          width="28"
-          height="18"
-          viewBox="0 0 30 18"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.6"
-        >
-          <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
-      ><a href="shadow.html"
-        ><em>06</em>ブラックホール<svg
-          aria-hidden="true"
-          width="28"
-          height="18"
-          viewBox="0 0 30 18"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.6"
-        >
-          <path d="M0 9h28M20 1l8 8-8 8" /></svg
-      ></a>
-    </nav>
-    <footer>
-      <a class="logo" href="index.html" aria-label="SCOPE トップ"
-        ><svg viewBox="0 0 42 42" width="36" height="36" aria-hidden="true">
-          <ellipse
-            cx="21"
-            cy="21"
-            rx="8"
-            ry="19"
-            transform="rotate(0.0 21 21)"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.35"
-          />
-          <ellipse
-            cx="21"
-            cy="21"
-            rx="8"
-            ry="19"
-            transform="rotate(22.5 21 21)"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.35"
-          />
-          <ellipse
-            cx="21"
-            cy="21"
-            rx="8"
-            ry="19"
-            transform="rotate(45.0 21 21)"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.35"
-          />
-          <ellipse
-            cx="21"
-            cy="21"
-            rx="8"
-            ry="19"
-            transform="rotate(67.5 21 21)"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.35"
-          />
-          <ellipse
-            cx="21"
-            cy="21"
-            rx="8"
-            ry="19"
-            transform="rotate(90.0 21 21)"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.35"
-          />
-          <ellipse
-            cx="21"
-            cy="21"
-            rx="8"
-            ry="19"
-            transform="rotate(112.5 21 21)"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.35"
-          />
-          <ellipse
-            cx="21"
-            cy="21"
-            rx="8"
-            ry="19"
-            transform="rotate(135.0 21 21)"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.35"
-          />
-          <ellipse
-            cx="21"
-            cy="21"
-            rx="8"
-            ry="19"
-            transform="rotate(157.5 21 21)"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.35"
-          /></svg
-        >SCOPE</a
-      >
-      <p>
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>科学とAIの最前線 ｜ SCOPE — QIAO YIREN</title>
+<meta content="QIAO YIREN" name="author"/>
+<meta content="海の声からブラックホールまで、六つの体験で科学をたどる。" name="description"/>
+<link href="assets/iris.svg" rel="icon"/>
+<link href="assets/style.css" rel="stylesheet"/>
+<script defer="" src="assets/scope.js"></script>
+<link href="../assets/set.css" rel="stylesheet"/>
+<link href="../assets/guide.css" rel="stylesheet"/></head>
+<body class="home" id="top">
+<a class="skip" href="#read">本文へ</a>
+<header class="gh bar" data-page="scope/index.html"><nav aria-label="いまの場所"><ol><li><a class="gh-home" href="../index.html"><i></i>作品集</a></li><li><span aria-current="page">SCOPE</span></li></ol></nav><div class="gh-r"><a class="gh-m" href="#gmap"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" width="22"><circle cx="12" cy="12" r="3.2"></circle><circle cx="4" cy="5.5" r="1.9"></circle><circle cx="20" cy="6" r="1.9"></circle><circle cx="5" cy="19" r="1.9"></circle><circle cx="19.5" cy="18.5" r="1.9"></circle><path d="M5.6 6.7 9.5 9.9M18.4 7.2 14.7 10.2M6.3 17.6 9.8 14.5M18 17.2 14.6 14.1"></path></svg>全体図</a></div><b class="gh-p"></b></header>
+<main id="read">
+<h1 class="sr">SCOPE 科学とAIの最前線　全６編</h1>
+<div class="tour">
+<div class="anchor" id="s1"></div>
+<section class="slide coda">
+<div class="cover">
+<div class="backdrop"><img alt="" fetchpriority="high" src="assets/coda.webp"/></div>
+<div class="covercopy">
+<div class="kicker"><span>01</span><i></i>BIOACOUSTICS</div>
+<h2>クジラは、<br/>何を話す？</h2>
+<p>マッコウクジラの短い音の列。<br/>その間隔を変えると、何が聞こえるだろう。</p>
+<a class="entry" href="coda.html"><span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-width="1.6" viewbox="0 0 30 18" width="28">
+<path d="M0 9h28M20 1l8 8-8 8"></path></svg></span>特集を開く</a>
+</div>
+<span class="caption">イメージ</span>
+</div>
+</section>
+<div class="anchor" id="s2"></div>
+<section class="slide math">
+<div class="cover">
+<div class="backdrop"><img alt="" fetchpriority="auto" src="assets/math.webp"/></div>
+<div class="covercopy">
+<div class="kicker"><span>02</span><i></i>MACHINE REASONING</div>
+<h2>その一本を、<br/>どう見つける？</h2>
+<p>数学オリンピックの難問に挑むAI。<br/>証明を動かす補助線の役割を、円で試す。</p>
+<a class="entry" href="math.html"><span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-width="1.6" viewbox="0 0 30 18" width="28">
+<path d="M0 9h28M20 1l8 8-8 8"></path></svg></span>特集を開く</a>
+</div>
+<span class="caption">模式図</span>
+</div>
+</section>
+<div class="anchor" id="s3"></div>
+<section class="slide storm">
+<div class="cover">
+<div class="backdrop"><img alt="" fetchpriority="auto" src="assets/storm.webp"/></div>
+<div class="covercopy">
+<div class="kicker"><span>03</span><i></i>AI WEATHER</div>
+<h2>台風の進路は、<br/>一本じゃない。</h2>
+<p>同じ海を通った197個の台風。<br/>その先は、扇のように開いた。</p>
+<a class="entry" href="storm.html"><span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-width="1.6" viewbox="0 0 30 18" width="28">
+<path d="M0 9h28M20 1l8 8-8 8"></path></svg></span>特集を開く</a>
+</div>
+<span class="caption">イメージ</span>
+</div>
+</section>
+<div class="anchor" id="s4"></div>
+<section class="slide fly">
+<div class="cover">
+<div class="backdrop"><img alt="" fetchpriority="auto" src="assets/fly.webp"/></div>
+<div class="covercopy">
+<div class="kicker"><span>04</span><i></i>CONNECTOMICS</div>
+<h2>小さな脳の、<br/>巨大な地図。</h2>
+<p>ショウジョウバエ１匹の脳。<br/>神経細胞を一つずつたどった先に、何が見える？</p>
+<a class="entry" href="fly.html"><span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-width="1.6" viewbox="0 0 30 18" width="28">
+<path d="M0 9h28M20 1l8 8-8 8"></path></svg></span>特集を開く</a>
+</div>
+<span class="caption">イメージ</span>
+</div>
+</section>
+<div class="anchor" id="s5"></div>
+<section class="slide splat">
+<div class="cover">
+<div class="backdrop"><img alt="" fetchpriority="auto" src="assets/splat.webp"/></div>
+<div class="covercopy">
+<div class="kicker"><span>05</span><i></i>SPATIAL COMPUTING</div>
+<h2>写真の中を、<br/>歩けるか。</h2>
+<p>視点をずらすと、柱の裏側が現れる。<br/>平面の像と三次元の空間の境目を探る。</p>
+<a class="entry" href="splat.html"><span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-width="1.6" viewbox="0 0 30 18" width="28">
+<path d="M0 9h28M20 1l8 8-8 8"></path></svg></span>特集を開く</a>
+</div>
+<span class="caption">模式図</span>
+</div>
+</section>
+<div class="anchor" id="s6"></div>
+<section class="slide shadow">
+<div class="cover">
+<div class="backdrop"><img alt="" fetchpriority="auto" src="assets/shadow.webp"/></div>
+<div class="covercopy">
+<div class="kicker"><span>06</span><i></i>COMPUTATIONAL IMAGING</div>
+<h2>見えない穴を、<br/>どう写す。</h2>
+<p>遠い銀河の中心に浮かぶ光の輪。<br/>望遠鏡が得た情報と、計算で補う像の境界へ。</p>
+<a class="entry" href="shadow.html"><span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-width="1.6" viewbox="0 0 30 18" width="28">
+<path d="M0 9h28M20 1l8 8-8 8"></path></svg></span>特集を開く</a>
+</div>
+<span class="caption">イメージ</span>
+</div>
+</section>
+<nav aria-label="特集を選ぶ" class="rail">
+<a class="coda" href="#s1"><img alt="" src="assets/coda.webp"/>
+<div><em>01</em>クジラの声</div></a><a class="math" href="#s2"><img alt="" src="assets/math.webp"/>
+<div><em>02</em>AIと数学</div></a><a class="storm" href="#s3"><img alt="" src="assets/storm.webp"/>
+<div><em>03</em>台風の進路</div></a><a class="fly" href="#s4"><img alt="" src="assets/fly.webp"/>
+<div><em>04</em>脳の配線図</div></a><a class="splat" href="#s5"><img alt="" src="assets/splat.webp"/>
+<div><em>05</em>立体の記憶</div></a><a class="shadow" href="#s6"><img alt="" src="assets/shadow.webp"/>
+<div><em>06</em>ブラックホール</div></a>
+</nav>
+</div>
+</main><section aria-labelledby="gmt" class="gm" id="gmap"><canvas aria-hidden="true"></canvas><div class="gm-in"><h2 id="gmt">全体図</h2><p class="gm-c"></p><div class="gm-hub"><div aria-hidden="true" class="gm-lens"></div><a class="gh1" data-id="index.html" href="../index.html"><b>QIAO YIREN</b><span>作品集の表紙へ</span></a><p aria-hidden="true" class="gm-t"><b></b><span></span></p></div><ul class="gm-top"><li><a class="gn big" data-id="journey/index.html" href="../journey/index.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/journey-index.webp" width="168"/></span><b>光のゆくえ</b><small data-t="光のゆくえ">26の場面をめぐる、一つの旅</small></a></li><li><a class="gn big" data-id="leak/index.html" href="../leak/index.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/leak-index.webp" width="168"/></span><b>漏れた、二億人分。</b><small data-t="漏れた、二億人分。">金粉一粒が、千人分</small></a></li></ul><ol aria-label="光のゆくえの場面" class="gm-st"><li style="--i:0"><a data-st="galaxy" href="../journey/index.html#galaxy" tabindex="-1"><span>銀河の輪</span></a></li><li style="--i:1"><a data-st="sun" href="../journey/index.html#sun" tabindex="-1"><span>太陽</span></a></li><li style="--i:2"><a data-st="transit" href="../journey/index.html#transit" tabindex="-1"><span>惑星の影</span></a></li><li style="--i:3"><a data-st="night" href="../journey/index.html#night" tabindex="-1"><span>夜の地球</span></a></li><li style="--i:4"><a data-st="storm" href="../journey/index.html#storm" tabindex="-1"><span>台風</span></a></li><li style="--i:5"><a data-st="tide" href="../journey/index.html#tide" tabindex="-1"><span>光る波</span></a></li><li style="--i:6"><a data-st="whale" href="../journey/index.html#whale" tabindex="-1"><span>クジラ</span></a></li><li style="--i:7"><a data-st="seabed" href="../journey/index.html#seabed" tabindex="-1"><span>海の底</span></a></li><li style="--i:8"><a data-st="cable" href="../journey/index.html#cable" tabindex="-1"><span>通信ケーブル</span></a></li><li style="--i:9"><a data-st="train" href="../journey/index.html#train" tabindex="-1"><span>電車の窓</span></a></li><li style="--i:10"><a data-st="eye" href="../journey/index.html#eye" tabindex="-1"><span>瞳</span></a></li><li style="--i:11"><a data-st="wave" href="../journey/index.html#wave" tabindex="-1"><span>光の波</span></a></li><li style="--i:12"><a data-st="film" href="../journey/index.html#film" tabindex="-1"><span>シャボン玉</span></a></li><li style="--i:13"><a data-st="fly" href="../journey/index.html#fly" tabindex="-1"><span>ハエの目</span></a></li><li style="--i:14"><a data-st="phone" href="../journey/index.html#phone" tabindex="-1"><span>スマートフォン</span></a></li><li style="--i:15"><a data-st="form" href="../journey/index.html#form" tabindex="-1"><span>申込の画面</span></a></li><li style="--i:16"><a data-st="gate" href="../journey/index.html#gate" tabindex="-1"><span>入館証</span></a></li><li style="--i:17"><a data-st="desk" href="../journey/index.html#desk" tabindex="-1"><span>窓口</span></a></li><li style="--i:18"><a data-st="cross" href="../journey/index.html#cross" tabindex="-1"><span>交差点</span></a></li><li style="--i:19"><a data-st="grain" href="../journey/index.html#grain" tabindex="-1"><span>一粒</span></a></li><li style="--i:20"><a data-st="leak" href="../journey/index.html#leak" tabindex="-1"><span>二億人分</span></a></li><li style="--i:21"><a data-st="years" href="../journey/index.html#years" tabindex="-1"><span>14年分</span></a></li><li style="--i:22"><a data-st="aurora" href="../journey/index.html#aurora" tabindex="-1"><span>オーロラ</span></a></li><li style="--i:23"><a data-st="earth" href="../journey/index.html#earth" tabindex="-1"><span>地球</span></a></li><li style="--i:24"><a data-st="hole" href="../journey/index.html#hole" tabindex="-1"><span>ブラックホール</span></a></li><li style="--i:25"><a data-st="return" href="../journey/index.html#return" tabindex="-1"><span>もう一度、銀河へ</span></a></li></ol><div class="gm-s scope"><a aria-current="page" class="gs" data-id="scope/index.html" href="../scope/index.html"><b>SCOPE</b><small>科学とAIの最前線</small></a><ul><li><a class="gn" data-id="scope/coda.html" href="../scope/coda.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/scope-coda.webp" width="168"/></span><b>クジラの声</b><small data-t="クジラは、何を話す？">8,719の声を、すべて並べる</small></a></li><li><a class="gn" data-id="scope/math.html" href="../scope/math.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/scope-math.webp" width="168"/></span><b>AIと数学</b><small data-t="その一本を、どう見つける？">答えは、足した線の中にある</small></a></li><li><a class="gn" data-id="scope/storm.html" href="../scope/storm.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/scope-storm.webp" width="168"/></span><b>台風の進路</b><small data-t="台風の進路は、一本じゃない。">75年分、1,960個の経路</small></a></li><li><a class="gn" data-id="scope/fly.html" href="../scope/fly.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/scope-fly.webp" width="168"/></span><b>脳の配線図</b><small data-t="小さな脳の、巨大な地図。">139,248個の神経細胞</small></a></li><li><a class="gn" data-id="scope/splat.html" href="../scope/splat.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/scope-splat.webp" width="168"/></span><b>立体の記憶</b><small data-t="写真の中を、歩けるか。">一枚の写真を、点にほどく</small></a></li><li><a class="gn" data-id="scope/shadow.html" href="../scope/shadow.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/scope-shadow.webp" width="168"/></span><b>ブラックホール</b><small data-t="見えない穴を、どう写す。">曲がる光を、一点ずつ計算する</small></a></li></ul></div><div class="gm-s lumen"><a class="gs" data-id="lumen/index.html" href="../lumen/index.html"><b>LUMEN</b><small>光をめぐる六つの物語</small></a><ul><li><a class="gn" data-id="lumen/tide.html" href="../lumen/tide.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/lumen-tide.webp" width="168"/></span><b>生物発光</b><small data-t="波はなぜ、青く光る。">なぞった所だけが光る海</small></a></li><li><a class="gn" data-id="lumen/film.html" href="../lumen/film.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/lumen-film.webp" width="168"/></span><b>薄膜干渉</b><small data-t="色のない膜に、虹が浮かぶ。">厚さが、そのまま色になる</small></a></li><li><a class="gn" data-id="lumen/slits.html" href="../lumen/slits.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/lumen-slits.webp" width="168"/></span><b>二重スリット</b><small data-t="光と光が、闇をつくる。">波でもあり、粒でもある</small></a></li><li><a class="gn" data-id="lumen/aurora.html" href="../lumen/aurora.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/lumen-aurora.webp" width="168"/></span><b>極光</b><small data-t="夜空に降りる、光の幕。">いまの予測を読みこむ</small></a></li><li><a class="gn" data-id="lumen/transit.html" href="../lumen/transit.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/lumen-transit.webp" width="168"/></span><b>系外惑星</b><small data-t="星が陰ると、惑星が見える。">見つかった6,488個を全部</small></a></li><li><a class="gn" data-id="lumen/lens.html" href="../lumen/lens.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/lumen-lens.webp" width="168"/></span><b>重力レンズ</b><small data-t="宇宙に浮かぶ、光の輪。">見えない重さを、動かす</small></a></li></ul></div><div class="gm-s privacy"><a class="gs" data-id="privacy/index.html" href="../privacy/index.html"><b>個人情報のゆくえ</b><small>暮らしの中の五つの場面</small></a><ul><li><a class="gn" data-id="privacy/paper-balance.html" href="../privacy/paper-balance.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/privacy-paper-balance.webp" width="168"/></span><b>一枚の書類</b><small data-t="一枚の書類が手を離れて">一件を、紙一枚で積む</small></a></li><li><a class="gn" data-id="privacy/verify-notice.html" href="../privacy/verify-notice.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/privacy-verify-notice.webp" width="168"/></span><b>届いた通知</b><small data-t="その通知、信じますか">一通のメールを、はがす</small></a></li><li><a class="gn" data-id="privacy/data-collection.html" href="../privacy/data-collection.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/privacy-data-collection.webp" width="168"/></span><b>申込フォーム</b><small data-t="その入力欄、必要ですか">一万人が、一人になるまで</small></a></li><li><a class="gn" data-id="privacy/access-timeline.html" href="../privacy/access-timeline.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/privacy-access-timeline.webp" width="168"/></span><b>消えない権限</b><small data-t="権限はいつ消えたのか">帰った人の部屋に、残る灯り</small></a></li><li><a class="gn" data-id="privacy/impact-size.html" href="../privacy/impact-size.html"><span class="gi"><img alt="" height="168" loading="lazy" src="../assets/map/privacy-impact-size.webp" width="168"/></span><b>報告の規模</b><small data-t="「1件」の向こう側">103万人を、一人一粒で</small></a></li></ul></div></div></section>
+<footer>
+<a aria-label="SCOPE トップ" class="logo" href="index.html"><svg aria-hidden="true" height="36" viewbox="0 0 42 42" width="36">
+<ellipse cx="21" cy="21" fill="none" rx="8" ry="19" stroke="currentColor" stroke-width="1.35" transform="rotate(0.0 21 21)"></ellipse>
+<ellipse cx="21" cy="21" fill="none" rx="8" ry="19" stroke="currentColor" stroke-width="1.35" transform="rotate(22.5 21 21)"></ellipse>
+<ellipse cx="21" cy="21" fill="none" rx="8" ry="19" stroke="currentColor" stroke-width="1.35" transform="rotate(45.0 21 21)"></ellipse>
+<ellipse cx="21" cy="21" fill="none" rx="8" ry="19" stroke="currentColor" stroke-width="1.35" transform="rotate(67.5 21 21)"></ellipse>
+<ellipse cx="21" cy="21" fill="none" rx="8" ry="19" stroke="currentColor" stroke-width="1.35" transform="rotate(90.0 21 21)"></ellipse>
+<ellipse cx="21" cy="21" fill="none" rx="8" ry="19" stroke="currentColor" stroke-width="1.35" transform="rotate(112.5 21 21)"></ellipse>
+<ellipse cx="21" cy="21" fill="none" rx="8" ry="19" stroke="currentColor" stroke-width="1.35" transform="rotate(135.0 21 21)"></ellipse>
+<ellipse cx="21" cy="21" fill="none" rx="8" ry="19" stroke="currentColor" stroke-width="1.35" transform="rotate(157.5 21 21)"></ellipse></svg>SCOPE</a>
+<p>
         QIAO YIREN　｜　個人制作の作品です。写真風のビジュアルは生成AIによるイメージです。
       </p>
-      <a class="top" href="#top" aria-label="ページの先頭へ">↑</a>
-    </footer>
-    <dialog aria-label="特集の目次">
-      <form method="dialog"><button>閉じる　×</button></form>
-      <a href="index.html">特集トップ</a>
-      <nav>
-        <a href="coda.html"
-          ><em>01</em>クジラの声<svg
-            aria-hidden="true"
-            width="28"
-            height="18"
-            viewBox="0 0 30 18"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.6"
-          >
-            <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
-        ><a href="math.html"
-          ><em>02</em>AIと数学<svg
-            aria-hidden="true"
-            width="28"
-            height="18"
-            viewBox="0 0 30 18"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.6"
-          >
-            <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
-        ><a href="storm.html"
-          ><em>03</em>台風の進路<svg
-            aria-hidden="true"
-            width="28"
-            height="18"
-            viewBox="0 0 30 18"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.6"
-          >
-            <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
-        ><a href="fly.html"
-          ><em>04</em>脳の配線図<svg
-            aria-hidden="true"
-            width="28"
-            height="18"
-            viewBox="0 0 30 18"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.6"
-          >
-            <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
-        ><a href="splat.html"
-          ><em>05</em>立体の記憶<svg
-            aria-hidden="true"
-            width="28"
-            height="18"
-            viewBox="0 0 30 18"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.6"
-          >
-            <path d="M0 9h28M20 1l8 8-8 8" /></svg></a
-        ><a href="shadow.html"
-          ><em>06</em>ブラックホール<svg
-            aria-hidden="true"
-            width="28"
-            height="18"
-            viewBox="0 0 30 18"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.6"
-          >
-            <path d="M0 9h28M20 1l8 8-8 8" /></svg
-        ></a>
-      </nav>
-    </dialog>
-    <script src="../assets/js/alive.js" defer></script>
-    <script src="../assets/js/set.js" defer></script>
-  </body>
+<a aria-label="ページの先頭へ" class="top" href="#top">↑</a>
+</footer>
+<script defer="" src="../assets/js/alive.js"></script>
+<script defer="" src="../assets/js/set.js"></script>
+<script defer="" src="../assets/js/guide.js"></script></body>
 </html>
