@@ -31,6 +31,7 @@ h2{font:800 clamp(34px,4.2vw,62px)/1.3 var(--min);letter-spacing:.03em}.work .su
 dl{display:grid;gap:30px}dt{font:800 20px/1.6 var(--min);color:var(--kin)}dd{max-width:44em}dd ul{padding-left:1.15em}dd li{margin:.35em 0}
 br.m{display:none}
 .works{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:0 26px;justify-content:flex-end;font:500 17px/1.5 var(--min)}.works a{display:block;padding:10px 0;color:var(--paper);text-decoration-color:var(--kin)}
+.pic{isolation:isolate}.pic img,.pic canvas{z-index:-2;position:relative}.pic::before{z-index:-1}
 .pic h2{position:absolute;left:clamp(22px,7vw,120px);bottom:clamp(90px,16vh,170px);color:#fff;font-size:clamp(38px,5.4vw,84px);line-height:1.25;text-shadow:0 2px 30px #000a}
 .pic::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000b,#0000 62%),linear-gradient(0deg,#0009,#0000 45%)}.pic i{position:absolute;right:14px;top:14px;font:400 13px/1 var(--kaku);padding:6px 9px;background:#000a;color:#fff}
 .stories{list-style:none;padding:0;margin-top:26px;border-top:1px solid #e0b56555}.stories a{display:block;padding:11px 0;border-bottom:1px solid #e0b56555;color:var(--paper);text-decoration:none;font:500 17px/1.6 var(--min)}.stories a:hover{color:var(--kin)}
@@ -83,7 +84,7 @@ footer{background:#7d1711;padding:44px clamp(22px,7vw,120px)}footer p{max-width:
       <div><dt>担当範囲</dt><dd>企画の方針とテーマを担当しました。資料の確認、執筆、画像、コードの作成には生成AIを使っています。</dd></div>
       <div><dt>役割と関わり方</dt><dd>取り上げる研究と、一編ごとに「何を動かして理解してもらうか」の方針を決め、生成AIに指示を出しながら作りました。</dd></div>
       <div><dt>デザインの考え方</dt><dd>どの編も「問いかけ、体験、解説、出典」の順にそろえました。体験の図は模型です。実際の観測や予報と混同されないよう、図のすぐ下に書いています。</dd></div>
-      <div><dt>技術</dt><dd>HTML、CSS、JavaScript、Canvas（ライブラリなし）。クジラの編では、ブラウザーの中で音を合成しています。</dd></div>
+      <div><dt>技術</dt><dd>HTML、CSS、JavaScript、Canvas、WebGL2（ライブラリなし）。表紙の画像は、雲の回転や水面の光をシェーダーで計算し、その場で動かしています。クジラの編では、ブラウザーの中で音を合成しています。</dd></div>
     </dl>
   </article>
   <a class="film pic" id="lumen" href="lumen/index.html" aria-label="「LUMEN 光をめぐる、六つの物語」を開く">
@@ -100,7 +101,7 @@ footer{background:#7d1711;padding:44px clamp(22px,7vw,120px)}footer p{max-width:
       <div><dt>担当範囲</dt><dd>テーマと演出の方針を担当しました。資料の確認、執筆、画像、コードの作成には生成AIを使っています。</dd></div>
       <div><dt>役割と関わり方</dt><dd>「光」で六つの話をつなぐ構成と、写真集のような見せ方の方針を決め、生成AIに指示を出しながら作りました。</dd></div>
       <div><dt>デザインの考え方</dt><dd>暗い画面で光を主役にし、解説は明るい紙の色に切り替えて読みやすくしました。編ごとに光の色を変え、いまどの話を読んでいるか分かるようにしています。</dd></div>
-      <div><dt>技術</dt><dd>HTML、CSS、JavaScript、Canvas（ライブラリなし）。干渉や重力レンズの図は、物理の式から計算して描いています。</dd></div>
+      <div><dt>技術</dt><dd>HTML、CSS、JavaScript、Canvas、WebGL2（ライブラリなし）。干渉や重力レンズの図は、物理の式から計算して描いています。表紙の画像は、カーソルの動きにも反応します。</dd></div>
     </dl>
   </article>
   <a class="film pic" id="privacy" href="privacy/index.html" aria-label="「個人情報のゆくえ」を開く">
@@ -117,12 +118,13 @@ footer{background:#7d1711;padding:44px clamp(22px,7vw,120px)}footer p{max-width:
       <div><dt>担当範囲</dt><dd>テーマ選びと構成の企画を担当しました。資料の確認、執筆、画像、コードの作成には生成AIを使っています。</dd></div>
       <div><dt>役割と関わり方</dt><dd>大学院で学んだサイバーセキュリティを、専門用語を使わずに伝える題材として五つの場面を選び、生成AIに指示を出しながら作りました。</dd></div>
       <div><dt>デザインの考え方</dt><dd>読む人が自分で選び、比べてから答えを読む流れにしました。架空の事例と公表された統計は、見出しの上で区別しています。</dd></div>
-      <div><dt>技術</dt><dd>HTML、CSS、JavaScript（ライブラリなし）。</dd></div>
+      <div><dt>技術</dt><dd>HTML、CSS、JavaScript、WebGL2（ライブラリなし）。表紙では光と雨だけを動かし、人物の顔は変形させていません。</dd></div>
     </dl>
   </article>
 </main>
 <footer><p>データの出典は、それぞれの作品の中に載せています。写真のように見える画像は、すべて生成AIによるイメージです。</p></footer>
 <script src="assets/js/grain.js"></script>
+<script src="assets/js/alive.js" defer></script>
 <script>
 { /* 名前を金粉で描く */
   const G = window.Grain, canvas = document.getElementById("gl"), film = document.getElementById("film"), q = new URLSearchParams(location.search), SHOT = q.has("shot");

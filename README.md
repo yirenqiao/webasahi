@@ -11,6 +11,7 @@
 ## 中身
 
 - `assets/js/grain.js`　金粉を描くエンジン（粒の変形、光のにじみ、床の映り込み）
+- `assets/js/alive.js`　静止画をその場で動かすエンジン（題材ごとのシェーダーと粒）
 - `leak/data.js`　使っている数字
 - `leak/shapes.js`　数字を粒の並びに変える計算
 - `leak/story.js`　スクロール、カメラ、凡例、読みやすさの設定
