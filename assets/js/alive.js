@@ -248,7 +248,7 @@ precision highp float;in vec4 c;in float k;out vec4 o;void main(){vec2 p=gl_Poin
   function frame(ms) {
     raf = 0; if (lost) return; const now = ms / 1000, dt = Math.min(.1, now - last || .016); last = now; mouse.sx += ((mouse.on ? mouse.x / innerWidth * 2 - 1 : 0) - mouse.sx) * .05; mouse.sy += ((mouse.on ? mouse.y / innerHeight * 2 - 1 : 0) - mouse.sy) * .05;
     let n = 0; for (const it of items) if (it.seen && ready(it)) { it.born ||= now; it.W[2] += dt; it.W[3] *= Math.exp(-dt * 1.9); if (draw(it, now)) n++; }
-    slow = slow * .95 + dt * .05; if (n && now - (frame.t || 0) > 2.5 && slow > .030 && quality > .45) { quality *= .8; frame.t = now; }
+    slow = slow * .95 + dt * .05; if (n && now - (frame.t || 0) > 2.5) { if (frame.w) { if (slow > frame.w * .9) { quality = frame.q; frame.cap = slow * 1.22; } frame.w = 0; frame.t = now; } else if (slow > Math.max(.030, frame.cap || 0) && quality > .45) { frame.w = slow; frame.q = quality; quality *= .8; frame.t = now; } }
     frame.t ||= now; if (items.some((i) => i.seen && !i.bad)) go();
   }
   function go() { if (!raf && !document.hidden && FIX === null) raf = requestAnimationFrame(frame); }

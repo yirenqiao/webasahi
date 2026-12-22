@@ -284,11 +284,11 @@ c+=g*lit;c*=dim;c*=1.-.26*pow(length(v-.5)*1.28,2.6);c+=(h(gl_FragCoord.xy+t*3.)
       { const o = p > 0 ? clamp(Math.abs(1 - 2 * p) * 2.2 - 1.2) : 1; if (shade._o !== o) shade.style.opacity = shade._o = o; } text(i, h, p); gauge(Math.min(LAST, i + p)); show(i === 0 ? smooth(p) : i === LAST ? 0 : n === LAST ? 1 - smooth(p) : 1);
     }
 
-    let last = performance.now(), dt = .016, raf = 0, seen = true, slow = .016, held = 0, raised = false;
+    let last = performance.now(), dt = .016, raf = 0, seen = true, slow = .016, held = 0, raised = false, was = 0, q1 = 1, cap = 0;
     function frame(ms) {
       raf = 0; dt = Math.min(.05, Math.max(.001, (ms - last) / 1000)); last = ms; clock += dt; mouse.sx += (mouse.x - mouse.sx) * .05; mouse.sy += (mouse.y - mouse.sy) * .05;
       const goal = pos(); cur = Math.abs(goal - cur) > 3.2 ? goal : lerp(cur, goal, 1 - Math.exp(-dt * 5.2)); render(cur);
-      slow = lerp(slow, dt, .04); if (slow > .031 && quality > .5 && clock - held > 3 && clock > 5) { quality *= .84; held = clock; slow = .02; if (G) E.resize(Math.min(devicePixelRatio || 1, 1.5) * quality); }
+      slow = lerp(slow, dt, .04); if (was && clock - held > 2.5) { if (slow > was * .9) { quality = q1; cap = slow * 1.22; if (G) E.resize(Math.min(devicePixelRatio || 1, 1.5) * quality); } was = 0; held = clock; } else if (!was && slow > Math.max(.031, cap) && quality > .5 && clock - held > 3 && clock > 5) { was = slow; q1 = quality; quality *= .84; held = clock; if (G) E.resize(Math.min(devicePixelRatio || 1, 1.5) * quality); }
       else if (quality < 1 && !raised && slow < .0178 && clock - held > 7) { quality = Math.min(1, quality / .84); held = clock; if (quality === 1) raised = true; if (G) E.resize(Math.min(devicePixelRatio || 1, 1.5) * quality); } wake();
     }
     function wake() { if (!raf && seen && !document.hidden && !SHOT) raf = requestAnimationFrame(frame); }
