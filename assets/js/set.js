@@ -79,7 +79,7 @@ mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
 
     /* 文字の札（HTML）：図の中の場所に合わせて置く */
     const labs = {}, hold = sec.querySelector(".set-labs");
-    S.lab = (id, x, y, text, on, cls = "") => { let e = labs[id]; if (!e) { e = labs[id] = document.createElement("span"); e.className = "set-lab " + cls; hold.append(e); e._x = -9; } if (e._h !== text) e.innerHTML = e._h = text; const o = clamp(on); if (e._o !== o) { e.style.opacity = e._o = o; e.style.visibility = o < .01 ? "hidden" : ""; } if (o > .01) e.style.transform = `translate(${((x * .5 + .5) * S.cw).toFixed(1)}px,${((.5 - y * .5) * S.ch).toFixed(1)}px)`; return e; };
+    S.lab = (id, x, y, text, on, cls = "") => { let e = labs[id]; if (!e) { e = labs[id] = document.createElement("span"); e.className = "set-lab " + cls; hold.append(e); e._x = -9; } if (e._h !== text) { e.innerHTML = e._h = text; e._w = 0; } const o = clamp(on); if (e._o !== o) { e.style.opacity = e._o = o; e.style.visibility = o < .01 ? "hidden" : ""; } if (o > .01 && !e._w) e._w = e.offsetWidth || 1; const mid = cls === "mid", lo = mid ? e._w / 2 + 4 : -4, hi = S.cw - (mid ? e._w / 2 + 4 : e._w + 20); if (o > .01) e.style.transform = `translate(${clamp((x * .5 + .5) * S.cw, lo, Math.max(lo, hi)).toFixed(1)}px,${((.5 - y * .5) * S.ch).toFixed(1)}px)`; return e; };
     S.lab3 = (id, p, text, on, cls) => { const q = S.at(...p); return S.lab(id, q[0], q[1], text, q[2] > 0 ? on : 0, cls); };
     S.hud = sec.querySelector(".set-hud");
     S.num = (x) => Math.round(x).toLocaleString("en-US");
@@ -107,7 +107,7 @@ void main(){vec3 c=texture(T,v).rgb+texture(B,v).rgb*b;c*=ex*mix(1.-side,1.,smoo
     let main, ms, chain = [], W = 0, H = 0;
     const post = { bloom: .7, th: .6, ex: 1, vg: .35, tone: 1, fade: 0, wash: [0, 0, 0], ...(def.post || {}) }; post.gate = { type: 0, at: [.5, .5, .1, 0], rim: [1, .85, .6], ...(def.gate || {}) }; S.R = 1;
     /* 写真の中の位置（写真の縦横比 Q、ずらし方 op）を、画面の位置に直す */
-    S.gateAt = () => { const g = post.gate, Q = g.Q || 1.777, o = S.phone && g.op2 !== undefined ? g.op2 : g.op ?? .5, a = S.asp, z = g.z || 1; let [x, y, r1, w] = g.at; if (a < Q) { const k = Q / a; x = (x - o) * k + o; if (g.type === 3) { } } else { const k = a / Q; y = (y - .5) * k + .5; r1 *= k; w *= k; } const c = g.zo || [.5, .5]; return [(x - c[0]) * z + c[0], 1 - ((y - c[1]) * z + c[1]), r1 * z, w * (g.type === 3 ? z : 1)]; }; S.post = post; S.main = () => main;
+    S.gateAt = () => { const g = post.gate, Q = g.Q || 1.777, o = S.phone && g.op2 !== undefined ? g.op2 : g.op ?? .5, a = S.asp, z = g.z || 1; let [x, y, r1, w] = g.at; if (S.phone && g.type !== 1) { x = .5; } if (a < Q) { const k = Q / a; x = (x - o) * k + o; if (g.type === 3) { } } else { const k = a / Q; y = (y - .5) * k + .5; r1 *= k; w *= k; } const c = g.zo || [.5, .5]; return [(x - c[0]) * z + c[0], 1 - ((y - c[1]) * z + c[1]), r1 * z, w * (g.type === 3 ? z : 1)]; }; S.post = post; S.main = () => main;
     S.quality = 1;
     S.resize = () => {
       const r = cv.getBoundingClientRect(); S.cw = r.width || innerWidth; S.ch = r.height || innerHeight; const k = Math.min(devicePixelRatio || 1, def.dpr || 1.5) * S.quality * (def.scale || 1), w = Math.max(2, Math.round(S.cw * k)), h = Math.max(2, Math.round(S.ch * k)); if (w === W && h === H) return; W = w; H = h; cv.width = w; cv.height = h; S.w = w; S.h = h; S.asp = w / h; S.px = k; S.phone = S.cw < 760;
@@ -134,7 +134,7 @@ void main(){vec3 c=texture(T,v).rgb+texture(B,v).rgb*b;c*=ex*mix(1.-side,1.,smoo
       if (state) return; state = 1;
       try {
         if (!DEF[name]) await new Promise((ok, no) => { const s = document.createElement("script"); s.src = base + "scenes/" + name + ".js"; s.onload = ok; s.onerror = no; document.head.append(s); });
-        def = DEF[name]; S = make(cv, sec, def); if (!S) return flat(); S.n = steps.length; S.steps = steps; S.resize(); await def.init(S); state = 2; sec.classList.add("set-on"); sec.dataset.ready = 1;
+        def = DEF[name]; S = make(cv, sec, def); if (!S) return flat(); S.n = steps.length; S.steps = steps; S.resize(); await def.init(S); if (!TEST && !still) { /* 画面に出る前に、小さな絵で一通り描いて準備する（途中で止まらないように） */ S.quality = .06; S.resize(); for (let k = 0; k <= S.n * 2; k++) { await new Promise((r) => setTimeout(r, 0)); S.R = 1; draw(k / 2, 5 + k * .1, .016); S.gl.flush(); } S.quality = 1; S.resize(); S.hud.style.opacity = S.hud.previousElementSibling.style.opacity = S._ho = 0; } state = 2; sec.classList.add("set-on"); sec.dataset.ready = 1;
         const st = sec.querySelector(".set-stick"); st.addEventListener("pointermove", (e) => { const r = st.getBoundingClientRect(); S.m.tx = (e.clientX - r.left) / r.width * 2 - 1; S.m.ty = 1 - (e.clientY - r.top) / r.height * 2; S.m.in = 1; }, { passive: true }); sec.addEventListener("pointermove", (e) => { const r = st.getBoundingClientRect(); S.m.tx = (e.clientX - r.left) / r.width * 2 - 1; S.m.ty = 1 - (e.clientY - r.top) / r.height * 2; S.m.in = 1; }, { passive: true }); sec.addEventListener("pointerleave", () => { S.m.in = 0; });
         cv.addEventListener("webglcontextlost", (e) => { e.preventDefault(); state = 3; flat(); });
         wake();
@@ -148,7 +148,7 @@ void main(){vec3 c=texture(T,v).rgb+texture(B,v).rgb*b;c*=ex*mix(1.-side,1.,smoo
     const loop = (now) => {
       raf = 0; if (!on || state !== 2) return; let dt = (now - last) / 1000; last = now; if (first || dt > .25) { dt = .016; } clock += dt; const L0 = lap(), top = sec.getBoundingClientRect().top; S.R = L0 ? clamp(-top / (L0 * .92)) : 1; const vis = !L0 || top <= 1; if (vis !== shown) { shown = vis; stick.style.visibility = vis ? "visible" : "hidden"; } sec.classList.toggle("set-live", S.R > .6); const target = pos(); S.PT = first ? target : S.PT + (target - S.PT) * (1 - Math.exp(-dt * 5.5)); first = false;
       if (still) { draw(Math.round(clamp(target, 0, S.n - 1)), 7, .016); return; }
-      if (document.fullscreenElement !== undefined && dt < .2) { slow += (dt - slow) * .06; if (slow > .0245 && S.quality > .45 && clock - held > 1.2) { S.quality *= .84; held = clock; S.resize(); } }
+      if (document.fullscreenElement !== undefined && dt < .2) { slow += (dt - slow) * .06; if (slow > .0215 && S.quality > .45 && clock - held > .9) { S.quality *= slow > .03 ? .74 : .86; held = clock; slow = .0167; S.resize(); } }
       draw(S.PT, clock, dt); raf = requestAnimationFrame(loop);
     };
     const wake = () => { if (!raf && on && state === 2) { last = performance.now(); raf = requestAnimationFrame(loop); } };

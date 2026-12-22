@@ -2,7 +2,7 @@
 SET.define("splat", {
   post: { bloom: .7, th: .55, vg: .42 }, gate: { type: 0, at: [.735, .375, .155], Q: 1.714, rim: [1, .8, .45] },
   async init(S) {
-    const { gl } = S, im = await S.img(S.base + "../scope/assets/splat.webp"), W = S.phone ? 380 : 620, H = Math.round(W / 1.714), cv = document.createElement("canvas"); cv.width = W; cv.height = H; const cx = cv.getContext("2d", { willReadFrequently: true }); cx.drawImage(im, 0, 0, W, H); const px = cx.getImageData(0, 0, W, H).data, R = S.rng(3), out = [], hz = .60;
+    const { gl } = S, im = await S.img(S.base + "../scope/assets/splat.webp"), W = S.phone ? 360 : 520, H = Math.round(W / 1.714), cv = document.createElement("canvas"); cv.width = W; cv.height = H; const cx = cv.getContext("2d", { willReadFrequently: true }); cx.drawImage(im, 0, 0, W, H); const px = cx.getImageData(0, 0, W, H).data, R = S.rng(3), out = [], hz = .60;
     const sph = (x, y) => Math.hypot((x - .735) * 1.714, y - .375) < .167;
     for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
       const o = (j * W + i) * 4, r = px[o] / 255, g = px[o + 1] / 255, b = px[o + 2] / 255, x = (i + .5) / W, y = (j + .5) / H, lum = r * .3 + g * .6 + b * .1, red = r - b, gate = b < r * .30 && r > .5 && red > .3 && x > .53 && x < .90 && y < .86 && !(sph(x, y) && g > .66) && y > .06, X = (x - .5) * 1.714 * 2, Y = -(y - hz) * 2; let z = 0, s = 1, n = 1;

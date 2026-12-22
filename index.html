@@ -37,6 +37,7 @@ br.m{display:none}
 .stories{list-style:none;padding:0;margin-top:26px;border-top:1px solid #e0b56555}.stories a{display:block;padding:11px 0;border-bottom:1px solid #e0b56555;color:var(--paper);text-decoration:none;font:500 17px/1.6 var(--min)}.stories a:hover{color:var(--kin)}
 footer{background:#7d1711;padding:44px clamp(22px,7vw,120px)}footer p{max-width:60em}
 @media (max-width:820px){.intro{flex-direction:column;align-items:flex-start;gap:10px}.works{justify-content:flex-start;gap:0 20px}br.m{display:inline}#journey h2,.pic h2{bottom:110px}#journey video{height:62svh}#scope img{object-position:52% 50%}#lumen img{object-position:78% 50%}#privacy img{object-position:66% 50%}.pic::before{background:linear-gradient(0deg,#000d,#0000 70%)}.work{grid-template-columns:minmax(0,1fr)}.top h1{font-size:23vw;line-height:1.05;top:22%}.top::after{content:"";position:absolute;inset:54% 0 0;background:linear-gradient(#12050400,#120504f0 26%,#120504)}.intro{z-index:1}.film video,.film img{height:62svh;object-position:24% 50%}}
+.clip{padding:clamp(40px,8vh,90px) clamp(22px,7vw,120px) 0}.clip video{display:block;width:100%;height:auto;background:#000}.clip figcaption{font-size:13px;color:var(--soft);margin-top:8px}.clip+.work{padding-top:clamp(36px,6vh,70px)}
 </style>
 </head>
 <body>
@@ -93,51 +94,54 @@ footer{background:#7d1711;padding:44px clamp(22px,7vw,120px)}footer p{max-width:
     <img src="scope/assets/coda.webp" alt="" width="1672" height="941" loading="lazy">
     <h2>SCOPE<br>科学とAIの最前線</h2><i>イメージ</i><span>作品を開く</span>
   </a>
+  <figure class="clip"><video class="auto" src="assets/scope-preview.mp4" poster="assets/scope-poster.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="「SCOPE」の場面を続けて見せる短い映像"></video><figcaption>作品の画面を録画したもの</figcaption></figure>
   <article class="work">
     <div>
       <p class="when">インタラクティブ特集　全6編　2026年12月　個人制作</p>
-      <p class="sum">新しい研究の「しくみ」を、読む前に手で動かせる特集です。クジラの声の間隔を変える、台風の50通りの進路をたどる。触って分かったあとに、解説と出典を読めます。</p>
+      <p class="sum">8,719のクジラの声、75年分の台風、一匹のハエの全部の神経細胞。公開された研究データを画面いっぱいに広げ、物語として読み進めたあと、自分の手で動かして確かめる特集です。</p>
       <ul class="stories"><li><a href="scope/coda.html">クジラは、何を話す？</a></li><li><a href="scope/math.html">その一本を、どう見つける？</a></li><li><a href="scope/storm.html">台風の進路は、一本じゃない。</a></li><li><a href="scope/fly.html">小さな脳の、巨大な地図。</a></li><li><a href="scope/splat.html">写真の中を、歩けるか。</a></li><li><a href="scope/shadow.html">見えない穴を、どう写す。</a></li></ul>
     </div>
     <dl>
       <div><dt>担当範囲</dt><dd>企画の方針とテーマを担当しました。資料の確認、執筆、画像、コードの作成には生成AIを使っています。</dd></div>
       <div><dt>役割と関わり方</dt><dd>取り上げる研究と、一編ごとに「何を動かして理解してもらうか」の方針を決め、生成AIに指示を出しながら作りました。</dd></div>
-      <div><dt>デザインの考え方</dt><dd>どの編も「問いかけ、体験、解説、出典」の順にそろえました。体験の図は模型です。実際の観測や予報と混同されないよう、図のすぐ下に書いています。</dd></div>
-      <div><dt>技術</dt><dd>HTML、CSS、JavaScript、Canvas、WebGL2（ライブラリなし）。表紙の画像は、雲の回転や水面の光をシェーダーで計算し、その場で動かしています。クジラの編では、ブラウザーの中で音を合成しています。</dd></div>
+      <div><dt>デザインの考え方</dt><dd>表紙の写真の中にあるものから、次の場面が開きます。クジラの頭から出た音の輪、台風の目、ハエの複眼、満月。どの編も「物語、体験、解説、出典」の順です。実際のデータと模型は、画面の下に書いて区別しています。</dd></div>
+      <div><dt>技術</dt><dd>HTML、CSS、JavaScript、Canvas、WebGL2（ライブラリなし）。神経細胞139,248個の実際の位置、台風1,960個の実際の経路を、一つも省かずに描いています。ブラックホールは、曲がる光の道のりを画面の一点ごとに計算しました。</dd></div>
     </dl>
   </article>
   <a class="film pic" id="lumen" href="lumen/index.html" aria-label="「LUMEN 光をめぐる、六つの物語」を開く">
     <img src="lumen/assets/0.webp" alt="" width="1672" height="941" loading="lazy">
     <h2>LUMEN<br>光をめぐる、<br class="m">六つの物語</h2><i>イメージ</i><span>作品を開く</span>
   </a>
+  <figure class="clip"><video class="auto" src="assets/lumen-preview.mp4" poster="assets/lumen-poster.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="「LUMEN」の場面を続けて見せる短い映像"></video><figcaption>作品の画面を録画したもの</figcaption></figure>
   <article class="work">
     <div>
       <p class="when">インタラクティブ特集　全6編　2026年12月　個人制作</p>
-      <p class="sum">青く光る波、シャボン玉、オーロラ、遠い銀河。美しい光が生まれる理由を、つまみを動かしながら確かめます。</p>
+      <p class="sum">青く光る波、シャボン玉、オーロラ、遠い銀河。美しい光が生まれる理由を、つまみで確かめ、そのまま光の中へ入っていきます。</p>
       <ul class="stories"><li><a href="lumen/tide.html">波はなぜ、青く光る。</a></li><li><a href="lumen/film.html">色のない膜に、虹が浮かぶ。</a></li><li><a href="lumen/slits.html">光と光が、闇をつくる。</a></li><li><a href="lumen/aurora.html">夜空に降りる、光の幕。</a></li><li><a href="lumen/transit.html">星が陰ると、惑星が見える。</a></li><li><a href="lumen/lens.html">宇宙に浮かぶ、光の輪。</a></li></ul>
     </div>
     <dl>
       <div><dt>担当範囲</dt><dd>テーマと演出の方針を担当しました。資料の確認、執筆、画像、コードの作成には生成AIを使っています。</dd></div>
       <div><dt>役割と関わり方</dt><dd>「光」で六つの話をつなぐ構成と、写真集のような見せ方の方針を決め、生成AIに指示を出しながら作りました。</dd></div>
-      <div><dt>デザインの考え方</dt><dd>暗い画面で光を主役にし、解説は明るい紙の色に切り替えて読みやすくしました。編ごとに光の色を変え、いまどの話を読んでいるか分かるようにしています。</dd></div>
-      <div><dt>技術</dt><dd>HTML、CSS、JavaScript、Canvas、WebGL2（ライブラリなし）。干渉や重力レンズの図は、物理の式から計算して描いています。表紙の画像は、カーソルの動きにも反応します。</dd></div>
+      <div><dt>デザインの考え方</dt><dd>手もとの小さな模型が、同じ場所で本物のような大きな光に変わります。編ごとに光の色と場面の開き方を変えました。二重スリットの編は、画面に二つのすき間が開きます。解説は明るい紙の色に切り替え、読みやすくしています。</dd></div>
+      <div><dt>技術</dt><dd>HTML、CSS、JavaScript、Canvas、WebGL2（ライブラリなし）。シャボン玉の色は膜の厚さと16の波長から、波の重なりは一こまずつ、その場で計算しています。オーロラの編は、NOAAの最新の予測を読みこみます。重力レンズの編では、ウェッブ宇宙望遠鏡の画像を使いました。</dd></div>
     </dl>
   </article>
   <a class="film pic" id="privacy" href="privacy/index.html" aria-label="「個人情報のゆくえ」を開く">
     <img src="privacy/assets/hero0.webp" alt="" width="1672" height="941" loading="lazy">
     <h2>個人情報の<br>ゆくえ</h2><i>イメージ</i><span>作品を開く</span>
   </a>
+  <figure class="clip"><video class="auto" src="assets/privacy-preview.mp4" poster="assets/privacy-poster.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="「個人情報のゆくえ」の場面を続けて見せる短い映像"></video><figcaption>作品の画面を録画したもの</figcaption></figure>
   <article class="work">
     <div>
       <p class="when">インタラクティブ特集　全5編　2026年12月　個人制作</p>
-      <p class="sum">紙の書類、スマートフォンに届く通知、申込フォーム。暮らしの中の五つの場面から、個人情報の扱いを考えます。</p>
+      <p class="sum">紙の書類、スマートフォンに届く通知、申込フォーム。暮らしの中の五つの場面から、個人情報の扱いを考えます。報告一件を紙一枚に、一人を一粒に。数を、省略せずに見せました。</p>
       <ul class="stories"><li><a href="privacy/paper-balance.html">一枚の書類が手を離れて</a></li><li><a href="privacy/verify-notice.html">その通知、信じますか</a></li><li><a href="privacy/data-collection.html">その入力欄、必要ですか</a></li><li><a href="privacy/access-timeline.html">権限はいつ消えたのか</a></li><li><a href="privacy/impact-size.html">「1件」の向こう側</a></li></ul>
     </div>
     <dl>
       <div><dt>担当範囲</dt><dd>テーマ選びと構成の企画を担当しました。資料の確認、執筆、画像、コードの作成には生成AIを使っています。</dd></div>
       <div><dt>役割と関わり方</dt><dd>大学院で学んだサイバーセキュリティを、専門用語を使わずに伝える題材として五つの場面を選び、生成AIに指示を出しながら作りました。</dd></div>
-      <div><dt>デザインの考え方</dt><dd>読む人が自分で選び、比べてから答えを読む流れにしました。架空の事例と公表された統計は、見出しの上で区別しています。</dd></div>
-      <div><dt>技術</dt><dd>HTML、CSS、JavaScript、WebGL2（ライブラリなし）。表紙では光と雨だけを動かし、人物の顔は変形させていません。</dd></div>
+      <div><dt>デザインの考え方</dt><dd>数字は大きくなるほど、人の姿が見えなくなります。そこで、一万人の町から一人が絞られる様子や、103万人を超える人を、一人ずつ描きました。架空の事例と公表された統計は、画面の上で区別しています。</dd></div>
+      <div><dt>技術</dt><dd>HTML、CSS、JavaScript、WebGL2（ライブラリなし）。紙は27,543枚、人は1,033,032粒を同時に動かしています。表紙では光と雨だけを動かし、人物の顔は変形させていません。</dd></div>
     </dl>
   </article>
 </main>
