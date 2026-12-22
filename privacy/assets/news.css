@@ -1543,9 +1543,6 @@ tr > :first-child {
   background: #ff4832;
   transform: rotate(calc(20deg + 10deg * var(--p)));
 }
-.p5 h1 {
-  margin-left: -0.43em;
-}
 .p5 .cue {
   background: #0c0c0dd9;
   padding: 0.55em 0.8em;

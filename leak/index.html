@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>漏れた、二億人分。</title>
+<meta name="description" content="上場企業の個人情報漏えい・紛失事故（2012〜2025年）を、1粒＝1,000人の金粉で描いたデータストーリーです。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d0908">
+<link rel="preload" href="../assets/fonts/mincho-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#data">本文と数字だけを読む</a>
+<header class="bar">
+  <a class="home" href="../index.html">QIAO YIREN 作品集</a>
+  <nav><a href="#data">データと出典</a><a href="#about">制作について</a></nav>
+</header>
+
+<main>
+<section id="story" aria-label="データストーリー">
+  <div class="stage">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div id="labels" aria-hidden="true"></div>
+    <div id="tip" role="status" hidden></div>
+
+    <article class="say first" data-k="0">
+      <h1>漏れた、<br>二億人分。</h1>
+      <div class="body">
+        <p>二〇一二年から二〇二五年までに、上場企業とその子会社が公表した個人情報の漏えい・紛失は、千六百三十四件。可能性があるものも含めると、延べ二億千三百十三万人分にのぼります。</p>
+        <p class="key"><i></i><span id="unit">この金粉の一粒が、千人分です。</span></p>
+      </div>
+    </article>
+
+    <article class="say" data-k="1">
+      <h2>一年で、<br>四千万人分。</h2>
+      <div class="body"><p>人数は、年によって大きく動きます。二〇二三年は四千九十万人分。前の年の約七倍でした。面積が、そのまま人数です。</p></div>
+    </article>
+
+    <article class="say" data-k="2">
+      <h2>たった一件で、<br>七百万人分。</h2>
+      <div class="body"><p>大きく動く理由は、数百万人規模の事故です。二〇二五年は、上位の二件だけで、一年の合計のほぼ半分を占めました。</p></div>
+    </article>
+
+    <article class="say" data-k="3">
+      <h2>六割が、<br>不正アクセス。</h2>
+      <div class="body"><p>円の一つが、事故の一件です。貝の色は、ウイルス感染や不正アクセスによるもの。二〇二一年は半分でしたが、二〇二五年は百八十件のうち百十六件に増えました。</p></div>
+    </article>
+
+    <article class="say" data-k="4">
+      <h2>人のミスも、<br>三割を超える。</h2>
+      <div class="body"><p>誤送信、紛失、持ち出し。人が関わる原因は、二〇二五年に六十二件ありました。システムだけでなく、毎日の作業の手順も守りの一つです。</p></div>
+    </article>
+
+    <article class="say" data-k="5">
+      <h2>いまも、二十二分に<br>一件の報告。</h2>
+      <div class="body"><p>二〇二六年四月から九月に、個人情報保護委員会が処理した漏えい等の報告は、一万二千五十二件。一日におよそ六十六件です。会社だけでなく、国や自治体の報告も含みます。</p></div>
+    </article>
+
+    <ul class="legend" id="legend" aria-label="原因をえらぶと、その円だけが明るくなります"></ul>
+    <p class="hint" id="hint">スクロールして読む</p>
+  </div>
+</section>
+
+<section id="act">
+  <h2>自分を守る、三つのこと</h2>
+  <ol>
+    <li><b>パスワードを使い回さない</b><span>一つ漏れても、ほかのサービスに入られません。</span></li>
+    <li><b>多要素認証をオンにする</b><span>パスワードが漏れても、もう一つの確認で止められます。</span></li>
+    <li><b>お知らせが来たら、すぐ変える</b><span>変えたあとは、会社をまねた偽メールにも注意します。</span></li>
+  </ol>
+</section>
+
+<section id="data">
+  <h2>データと出典</h2>
+  <div class="cols">
+    <div>
+      <h3>上場企業とその子会社の事故</h3>
+      <div class="scroll"><table><thead><tr><th scope="col">年</th><th scope="col">件数</th><th scope="col">うち不正アクセス</th><th scope="col">公表した会社</th><th scope="col">人数</th></tr></thead><tbody id="t1"></tbody></table></div>
+    </div>
+    <div>
+      <h3>2025年の原因</h3>
+      <div class="scroll"><table><thead><tr><th scope="col">原因</th><th scope="col">件数</th><th scope="col">割合</th></tr></thead><tbody id="t2"></tbody></table></div>
+      <h3>個人情報保護委員会が処理した報告</h3>
+      <div class="scroll"><table><tbody><tr><th scope="row">2026年4〜6月</th><td>6,101件</td></tr><tr><th scope="row">2026年7〜9月</th><td>5,951件</td></tr><tr><th scope="row">1日あたり</th><td>約66件（12,052件÷183日）</td></tr></tbody></table></div>
+    </div>
+  </div>
+  <h3>読むときの注意</h3>
+  <ul class="notes">
+    <li>人数は「漏えいの可能性」を含みます。人数を公表していない事故は入っていません。</li>
+    <li>「2012〜2020年」の人数は、2025年までの累計から2021〜2025年の合計を差し引いて計算しました。</li>
+    <li>最初の画面以外でも、粒の総数は変わりません。ただし、事故の件数や1日の報告を表す場面では、粒ではなく円や玉を数えます。</li>
+    <li>東京商工リサーチの数字は公表された事故の集計、個人情報保護委員会の数字は処理した報告の件数です。後者は国の機関や自治体の報告も含みます。対象が違うため、そのまま比べることはできません。</li>
+    <li>2025年の「その他」2件は、4つの原因の合計（178件）と全体（180件）の差です。</li>
+  </ul>
+  <h3>出典</h3>
+  <ul class="notes src">
+    <li><a href="https://www.tsr-net.co.jp/data/detail/1202348_1527.html">東京商工リサーチ　2025年「上場企業の個人情報漏えい・紛失事故」調査（2026年1月30日）</a></li>
+    <li><a href="https://www.tsr-net.co.jp/data/detail/1200872_1527.html">同　2024年の調査</a>、<a href="https://www.tsr-net.co.jp/data/detail/1198311_1527.html">2023年の調査</a>、<a href="https://www.tsr-net.co.jp/data/detail/1197322_1527.html">2022年の調査</a></li>
+    <li><a href="https://scan.netsecurity.ne.jp/article/2022/01/21/46986.html">ScanNetSecurity　2021年の調査結果の紹介記事</a></li>
+    <li>個人情報保護委員会　漏えい等報告の処理状況　<a href="https://www.ppc.go.jp/files/pdf/260902quarter-report_roueihoukoku.pdf">令和8年度第1四半期</a>、<a href="https://www.ppc.go.jp/files/pdf/261125quarter-report_roueihoukoku.pdf">第2四半期</a></li>
+  </ul>
+</section>
+
+<section id="about">
+  <h2>制作について</h2>
+  <dl>
+    <dt>なぜ金粉か</dt><dd>個人情報は、一人ひとりにとって価値のあるものです。その重さを、漆に金粉をまく「蒔絵（まきえ）」の見た目に重ねました。飾りではなく、粒の数がそのまま人数になっています。</dd>
+    <dt>描き方</dt><dd>約21万粒を WebGL2 でリアルタイムに描いています。ライブラリは使わず、粒の動き、光のにじみ、床の映り込みをシェーダーで計算します。スマートフォンでは1粒を4,000人分にして、粒の数を減らします。</dd>
+    <dt>読みやすさ</dt><dd>動きを減らす設定にすると、粒は飛ばずに静かに切り替わります。WebGL が使えない環境では、静止画で表示します。すべての数字は、上の表でも読めます。</dd>
+    <dt>担当</dt><dd>QIAO YIREN。テーマ、数字選び、構成を決め、表示と数字を確認しました。コードの作成には生成AIを使っています。</dd>
+    <dt>書体</dt><dd>しっぽり明朝、Zen角ゴシックNew（どちらも SIL Open Font License 1.1）</dd>
+  </dl>
+  <p>ポートフォリオ用の作品です。報道機関の記事ではありません。</p>
+  <p><a class="back" href="../index.html">作品集へ戻る</a></p>
+</section>
+</main>
+<script src="../assets/js/grain.js"></script>
+<script src="data.js"></script>
+<script src="shapes.js"></script>
+<script src="story.js"></script>
+</body>
+</html>
