@@ -77,8 +77,7 @@ return c*mix(1.,.72,a*smoothstep(.45,.1,m)*(.5+.5*cos(t*.45)));}` },
     /* ブラックホール：円盤が回り、光が吸い込まれる */
     shadow: { c: [.669, .48], g: [1, .62, .25], k: { n: 3200, kind: 1, size: 2.8, col: [1, .6, .25], r: [.29, 1.1], e: 1, sp: 1.1, in: 1, a: .9 }, s: `
 vec3 fx(vec2 u,float a){vec2 d=q(u,C);float r=length(d)+1e-4;if(P.w>.5){vec2 e=q(u,P.xy);float l=length(e)+.02;u-=e/l*min(.05,.0022/l)*P.z*a/vec2(Q,1.);}
-float w=smoothstep(.275,.33,r)*smoothstep(1.2,.3,r);vec3 k=S(u),c=mix(k,spin(u,C,1.,1.25/(.35+r*1.6)*w,.22),a*w);
-float s=dot(d,normalize(vec2(1.,-.235))),o0=dot(d,normalize(vec2(.235,1.)))-.0;float b=g(o0*15.)*smoothstep(.42,.62,r);vec3 j=drift(u,a*vec2(.07,-.0165*Q)*sign(d.x),.5);c=mix(c,j,b*a);
+float w=smoothstep(.275,.33,r)*smoothstep(1.2,.3,r);vec3 k=S(u),o1=vec3(dot(d,normalize(vec2(.235,1.))));float o0=o1.x,b=1.-smoothstep(.05,.30,abs(o0));vec3 c=mix(k,spin(u,C,1.,.85/(.35+r*1.6)*w*(1.-b),.2),a*w);vec3 j=drift(u,a*vec2(.05,-.0118*Q)*sign(d.x)*smoothstep(.34,.6,r),.5);c=mix(c,j,b*a);
 float x=f(vec2(atan(d.y,d.x)*3.-t*1.3,r*13.));c*=1.+a*1.1*(x-.42)*w;c+=c*g((r-.3)*24.)*(.45+.35*sin(t*2.+atan(d.y,d.x)*3.))*a;
 c+=B(u,5.)*vec3(1.,.55,.2)*(.3+.18*sin(t*1.2))*a*smoothstep(.24,.36,r);return c;}` },
     /* 瞳：近づくと開き、虹彩の繊維に光が流れる */
